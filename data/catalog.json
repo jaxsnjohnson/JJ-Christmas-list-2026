@@ -3589,6 +3589,46 @@
         }
       ],
       "buying_note": "I’d love the original gluten-free tortilla chips from Hood River, the ones I know as Juanita’s. Look for the red 15 oz Juantonio’s bag. In Corvallis, WinCo on NW Kings is on the maker’s store list."
+    },
+    {
+      "id": "gift-084",
+      "name": "Filberts R Us Chocolate Dipped Hazelnuts",
+      "category": "Candy and snacks",
+      "format": "4 oz bag",
+      "tags": [
+        "Candy and snacks",
+        "Chocolate",
+        "Hazelnuts",
+        "Oregon",
+        "Corvallis"
+      ],
+      "stocking_stuffer": true,
+      "repeat_welcome": false,
+      "reference_price": {
+        "usd": 5.0,
+        "status": "verified",
+        "checked_on": "2026-11-27",
+        "basis": "The farm lists its 4 oz bag of milk chocolate hand-dipped hazelnuts for $5.00 before shipping."
+      },
+      "links": [
+        {
+          "retailer": "Filberts R Us",
+          "url": "https://www.filbertsrus.com/product/chocolate-dipped-hazelnuts/",
+          "kind": "product",
+          "price_usd": 5.0,
+          "price_source": true,
+          "source": "retailer_research"
+        },
+        {
+          "retailer": "Corvallis-Albany Farmers’ Markets",
+          "label": "Farm vendor profile",
+          "url": "https://locallygrown.org/vendors/filberts-r-us-2/",
+          "kind": "reference",
+          "source": "retailer_research",
+          "evidence": "The market directory lists the farm and its seasonal market dates."
+        }
+      ],
+      "buying_note": "I’d love a little bag of the milk chocolate hazelnuts from this Corvallis farm. Their 4 oz bag would fit right in my stocking."
     }
   ]
 }
