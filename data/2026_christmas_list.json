@@ -1,0 +1,859 @@
+{
+  "schema_version": "1.0",
+  "title": "2026 Christmas Wishlist",
+  "year": 2026,
+  "currency": "USD",
+  "exported_on": "2026-11-27",
+  "prices_checked_on": "2026-11-26",
+  "description": "Here are my Christmas gift ideas, grouped by interest and disc format. Within each section, lower-priced gifts come first. Item names link to the requested products or editions. More Dragon Shield sleeves and more of the listed rechargeable Target candles are welcome.",
+  "pricing_note": "Reference prices checked November 26, 2026, in U.S. dollars before tax and shipping. Three planning estimates are marked. Please match the specified disc format, SteelBook edition, alternate book cover, or fragrance version. Preorders and coupon offers are identified beside the items.",
+  "categories": [
+    {
+      "name": "Movies and television",
+      "items": [
+        {
+          "name": "Holiday Inn",
+          "format": "4K UHD",
+          "url": "https://gruv.com/products/holiday-inn-4k-ultra-hd-blu-ray-80th-anniversary-uhd-_1000820319",
+          "price": "$9.99",
+          "price_usd": 9.99,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/products/holiday-inn-4k-ultra-hd-blu-ray-80th-anniversary-uhd-_1000820319",
+          "price_basis_note": "Exact linked GRUV 80th Anniversary 4K UHD + Blu-ray edition; in stock. Current Black Friday price.",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "Casablanca",
+          "format": "4K UHD",
+          "url": "https://gruv.com/products/casablanca-4k-ultra-hd-uhd-_1000810909",
+          "price": "$14.99",
+          "price_usd": 14.99,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/products/casablanca-4k-ultra-hd-uhd-_1000810909",
+          "price_basis_note": "Exact linked GRUV standard 4K UHD edition; in stock. Uses standalone item price, not a multi-buy allocation.",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "The Godfather",
+          "format": "4K UHD",
+          "url": "https://www.walmart.com/ip/The-Godfather-4K-Ultra-HD-Digital-Copy/1459828984",
+          "note": "The first film in 4K UHD.",
+          "price_usd": 16.64,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/The-Godfather-4K-Ultra-HD-Digital-Copy/1459828984",
+          "price_basis_note": "Exact linked first-film 4K UHD + digital edition, sold and shipped by Walmart.com; Add to cart.",
+          "price": "$16.64",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "White Christmas",
+          "format": "4K UHD",
+          "url": "https://www.amazon.com/dp/B0DBX87QS3/",
+          "price_usd": 19.95,
+          "price_status": "verified",
+          "price_source_url": "https://www.deepdiscount.com/products/white-christmas-191329267608",
+          "price_basis_note": "Amazon page inaccessible. Standard U.S. 2024 4K UHD + Blu-ray + digital edition at Deep Discount, UPC 191329267608; Add to Cart. No coupon included. Only $0.05 below the $20 boundary.",
+          "price": "$19.95",
+          "note": "Price reference: [Deep Discount](https://www.deepdiscount.com/products/white-christmas-191329267608).",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "Dungeons & Dragons: Honor Among Thieves",
+          "format": "4K UHD",
+          "url": "https://www.amazon.com/dp/B0BZB7XF2V/",
+          "price_usd": 19.95,
+          "price_status": "verified",
+          "price_source_url": "https://www.deepdiscount.com/products/dungeons-dragons-honor-among-thieves-191329234495",
+          "price_basis_note": "Amazon page inaccessible. Standard U.S. 2023 4K UHD + digital edition at Deep Discount, UPC 191329234495; Add to Cart. No coupon included. Only $0.05 below the $20 boundary.",
+          "price": "$19.95",
+          "note": "Price reference: [Deep Discount](https://www.deepdiscount.com/products/dungeons-dragons-honor-among-thieves-191329234495).",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "Clayface",
+          "format": "4K UHD",
+          "url": "https://gruv.com/collections/4k-pre-orders/products/clayface-4k-ultra-hd-digital-uhd-_1000859258",
+          "note": "Preorder; check the release date and delivery estimate before choosing this for Christmas.",
+          "price_usd": 27.95,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/collections/4k-pre-orders/products/clayface-4k-ultra-hd-digital-uhd-_1000859258",
+          "price_basis_note": "Exact linked GRUV standard 4K UHD + digital edition; preorder, not an in-stock Christmas delivery guarantee.",
+          "price": "$27.95",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "Star Wars: The Mandalorian and Grogu",
+          "format": "4K UHD",
+          "url": "https://www.amazon.com/dp/B0H958RZJS/",
+          "price_usd": 29.96,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/c/kp/star-wars-4k",
+          "price_basis_note": "Amazon page inaccessible. Walmart primary category page explicitly lists the standard The Mandalorian And Grogu 4K UHD + Blu-ray + digital release at $29.96, separate from Steelbook and import listings. Category source rather than a product-detail page.",
+          "price": "$29.96",
+          "note": "Price reference: [Walmart](https://www.walmart.com/c/kp/star-wars-4k).",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "Back to the Future: The Ultimate Trilogy",
+          "format": "4K UHD",
+          "url": "https://gruv.com/products/back-to-the-future-the-ultimate-trilogy-4k-ultra-hd-uhd-_1000836845",
+          "price": "$29.99",
+          "price_usd": 29.99,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/products/back-to-the-future-the-ultimate-trilogy-4k-ultra-hd-uhd-_1000836845",
+          "price_basis_note": "Exact linked GRUV Ultimate Trilogy 4K UHD + Blu-ray edition; in stock. UPC 191329262986.",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "Indiana Jones 4-Movie Collection",
+          "format": "4K UHD",
+          "url": "https://www.walmart.com/ip/Indiana-Jones-4-Movie-Collection-4K-Ultra-HD-Digital/854951336",
+          "price_usd": 49.0,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/Indiana-Jones-4-Movie-Collection-4K-Ultra-HD-Digital/854951336",
+          "price_basis_note": "Exact linked standard 4-movie 4K UHD + digital collection, sold and shipped by Walmart.com; Add to cart. Retrieved retailer snapshot was crawled two weeks ago, so this is less fresh than the other price checks. $1 below the $50 boundary; recheck if the precise band matters.",
+          "price": "$49.00",
+          "subcategory": "Movies on 4K UHD"
+        },
+        {
+          "name": "Chernobyl",
+          "format": "4K UHD",
+          "url": "https://gruv.com/products/chernobyl-4k-ultra-hd-blu-ray-uhd-_1000783935",
+          "price": "$19.99",
+          "price_usd": 19.99,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/products/chernobyl-4k-ultra-hd-blu-ray-uhd-_1000783935",
+          "price_basis_note": "Uses the separately verified Chernobyl 4K GRUV offer from this session; 4K and Blu-ray edition.",
+          "subcategory": "Television on 4K UHD"
+        },
+        {
+          "name": "Fallout Season Two",
+          "format": "4K UHD",
+          "url": "https://www.amazon.com/dp/B0GK6LFX47/",
+          "price_usd": 34.99,
+          "price_status": "verified",
+          "price_source_url": "https://www.deepdiscount.com/products/fallout-season-two-843501638439",
+          "price_basis_note": "Standard U.S. 4K, UPC 843501638439. Alternative retailer, same requested season and format.",
+          "price": "$34.99",
+          "note": "Price reference: [Deep Discount](https://www.deepdiscount.com/products/fallout-season-two-843501638439).",
+          "subcategory": "Television on 4K UHD"
+        },
+        {
+          "name": "Fallout Season One",
+          "format": "4K UHD",
+          "url": "https://www.amazon.com/dp/B0F7MVP4ZD/",
+          "price_usd": 36.49,
+          "price_status": "verified",
+          "price_source_url": "https://www.deepdiscount.com/products/fallout-season-one-883929838325",
+          "price_basis_note": "Standard U.S. 4K, UPC 883929838325. Alternative retailer because original Amazon price was inaccessible; not the separately offered SteelBook.",
+          "price": "$36.49",
+          "note": "Price reference: [Deep Discount](https://www.deepdiscount.com/products/fallout-season-one-883929838325).",
+          "subcategory": "Television on 4K UHD"
+        },
+        {
+          "name": "Loki: The Complete Second Season",
+          "format": "4K UHD SteelBook",
+          "url": "https://www.walmart.com/ip/Loki-Complete-Season-2-Steelbook-4K-Ultra-HD/13721706852",
+          "price_usd": 43.0,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/Loki-Complete-Season-2-Steelbook-4K-Ultra-HD/13721706852",
+          "price_basis_note": "Exact linked Walmart 4K SteelBook. Retailer snapshot crawled two weeks ago.",
+          "price": "$43.00",
+          "subcategory": "Television on 4K UHD"
+        },
+        {
+          "name": "Loki: The Complete First Season",
+          "format": "4K UHD SteelBook",
+          "url": "https://www.walmart.com/ip/Loki-The-Complete-First-Season-Steelbook-4K-Ultra-HD/3475207069",
+          "price_usd": 44.96,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/Loki-The-Complete-First-Season-Steelbook-4K-Ultra-HD/3475207069",
+          "price_basis_note": "Exact linked Walmart 4K SteelBook.",
+          "price": "$44.96",
+          "subcategory": "Television on 4K UHD"
+        },
+        {
+          "name": "The Mandalorian: Season 1",
+          "price": "$44.96",
+          "url": "https://www.walmart.com/ip/2523541799",
+          "note": "Season 1 only; please match the 4K SteelBook edition.",
+          "format": "4K UHD SteelBook",
+          "price_usd": 44.96,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/2523541799",
+          "price_basis_note": "Exact Walmart 4K SteelBook.",
+          "subcategory": "Television on 4K UHD"
+        },
+        {
+          "name": "Andor: Season 1",
+          "price": "$49.99",
+          "url": "https://www.walmart.com/ip/5321227124",
+          "note": "Season 1 only; please match the 4K SteelBook edition.",
+          "format": "4K UHD SteelBook",
+          "price_usd": 49.99,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/5321227124",
+          "price_basis_note": "Exact Walmart 4K SteelBook. One cent below $50 boundary.",
+          "subcategory": "Television on 4K UHD"
+        },
+        {
+          "name": "Avatar: The Last Airbender - The Complete Series",
+          "format": "Blu-ray",
+          "url": "https://www.amazon.com/dp/B07BC5STNG/",
+          "price_usd": 19.96,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/766088083",
+          "price_basis_note": "Exact standard complete-series Blu-ray at Walmart. Product snapshot shows $19.96; fresher category page shows $18.95. Both fall under $20; price may move across $20 when the sale ends.",
+          "price": "$19.96",
+          "note": "Price reference: [Walmart](https://www.walmart.com/ip/766088083).",
+          "subcategory": "Television and anime on Blu ray"
+        },
+        {
+          "name": "The Good Place: The Complete Series - Collector's Edition",
+          "format": "Blu-ray",
+          "url": "https://www.walmart.com/ip/873472988",
+          "price": "$32.49",
+          "price_usd": 32.49,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/873472988",
+          "price_basis_note": "Uses previously verified same-day Walmart collector's edition Blu-ray offer.",
+          "subcategory": "Television and anime on Blu ray"
+        },
+        {
+          "name": "JoJo's Bizarre Adventure Set 1: Phantom Blood & Battle Tendency",
+          "format": "Blu-ray",
+          "url": "https://www.amazon.com/dp/B0884JYGGN/",
+          "price_usd": 34.38,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/585197612",
+          "price_basis_note": "Standard Blu-ray Set 1, Phantom Blood and Battle Tendency; Walmart alternative to original Amazon link.",
+          "price": "$34.38",
+          "note": "Price reference: [Walmart](https://www.walmart.com/ip/585197612).",
+          "subcategory": "Television and anime on Blu ray"
+        },
+        {
+          "name": "The Wire: The Complete Series",
+          "price": "$48.16",
+          "url": "https://www.walmart.com/ip/422881133",
+          "format": "Blu-ray",
+          "price_usd": 48.16,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/422881133",
+          "price_basis_note": "Exact Walmart complete-series Blu-ray listing.",
+          "subcategory": "Television and anime on Blu ray"
+        },
+        {
+          "name": "WandaVision: The Complete Series",
+          "format": "Blu-ray SteelBook",
+          "url": "https://www.bestbuy.com/product/wandavision-the-complete-series-steelbook-blu-ray/J32FGLSQQT",
+          "price_usd": 49.99,
+          "price_status": "verified",
+          "price_source_url": "https://www.bestbuy.com/product/wandavision-the-complete-series-steelbook-blu-ray/J32FGLSQQT",
+          "price_basis_note": "Exact linked Best Buy Blu-ray SteelBook; displayed price $49.99. One cent below $50 boundary.",
+          "price": "$49.99",
+          "subcategory": "Television and anime on Blu ray"
+        },
+        {
+          "name": "KonoSuba: God's Blessing on This Wonderful World! Season Three",
+          "format": "Blu-ray and DVD",
+          "url": "https://www.amazon.com/dp/B0FPYSS5ZY/",
+          "price_usd": 52.48,
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-1013843303",
+          "price_basis_note": "US Crunchyroll Season 3 Blu-ray release, UPC 704400111112. Target Marketplace sold by Culver Digital Distribution; alternative retailer. Original Amazon title also mentions DVD.",
+          "price": "$52.48",
+          "note": "Price reference: [Target](https://www.target.com/p/-/A-1013843303).",
+          "subcategory": "Television and anime on Blu ray"
+        },
+        {
+          "name": "Ted Lasso: The Richmond Way",
+          "format": "Blu-ray",
+          "url": "https://www.amazon.com/dp/B0D2JYSSY9/",
+          "price_usd": 59.99,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/products/ted-lasso-the-richmond-way-blu-ray-_1000833815",
+          "price_basis_note": "GRUV complete-series Blu-ray edition, not the separate 4K release. In stock.",
+          "price": "$59.99",
+          "note": "Price reference: [GRUV](https://gruv.com/products/ted-lasso-the-richmond-way-blu-ray-_1000833815).",
+          "subcategory": "Television and anime on Blu ray"
+        },
+        {
+          "name": "The Office: The Complete Series - Superfan Extended Episodes",
+          "format": "Blu-ray",
+          "url": "https://gruv.com/products/the-office-the-complete-series-superfan-extended-episodes-blu-ray-_1000861987",
+          "price": "$69.99",
+          "price_usd": 69.99,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/products/the-office-the-complete-series-superfan-extended-episodes-blu-ray-_1000861987",
+          "price_basis_note": "Uses previously verified same-day GRUV Superfan Blu-ray offer; exact extended-episode complete set.",
+          "subcategory": "Television and anime on Blu ray"
+        },
+        {
+          "name": "Parks and Recreation: The Complete Series",
+          "format": "Blu-ray",
+          "url": "https://www.amazon.com/dp/B094BXJQBV/",
+          "price_usd": 77.99,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/products/parks-and-recreation-the-complete-series-box-set-blu-ray-_av13000279",
+          "price_basis_note": "GRUV complete-series Blu-ray box set; alternative retailer. In stock.",
+          "price": "$77.99",
+          "note": "Price reference: [GRUV](https://gruv.com/products/parks-and-recreation-the-complete-series-box-set-blu-ray-_av13000279).",
+          "subcategory": "Television and anime on Blu ray"
+        }
+      ]
+    },
+    {
+      "name": "Doctor Who",
+      "items": [
+        {
+          "name": "Doctor Who: The Christopher Eccleston & David Tennant Collection",
+          "price": "$31.15",
+          "url": "https://gruv.com/products/doctor-who-seasons-one-four-and-specials-collection-blu-ray-_1000836011",
+          "note": "Series 1–4 and the Tennant specials. Newer upscale edition; 16 discs. UPC 883929821266.",
+          "format": "U.S. Region A Blu-ray",
+          "price_usd": 31.15,
+          "price_status": "verified",
+          "price_source_url": "https://gruv.com/products/doctor-who-seasons-one-four-and-specials-collection-blu-ray-_1000836011",
+          "price_basis_note": "Exact GRUV Region A newer-upscale Blu-ray set, UPC 883929821266; includes Series 1–4 and specials.",
+          "subcategory": "Eccleston through Matt Smith on Blu ray"
+        },
+        {
+          "name": "Doctor Who: The Complete Matt Smith Years",
+          "price": "$37.60",
+          "url": "https://www.deepdiscount.com/products/doctor-who-the-complete-matt-smith-years-883929849345",
+          "note": "Series 5–7 and all Smith specials, including The Day of the Doctor and The Time of the Doctor. 2026 reissue; 16 discs. UPC 883929849345. These two boxes cover my requested era without overlapping each other.",
+          "format": "U.S. Region A Blu-ray",
+          "price_usd": 37.6,
+          "price_status": "verified",
+          "price_source_url": "https://www.deepdiscount.com/products/doctor-who-the-complete-matt-smith-years-883929849345",
+          "price_basis_note": "Exact Deep Discount 2026 Region A Blu-ray reissue, UPC 883929849345; includes Series 5–7 and specials.",
+          "subcategory": "Eccleston through Matt Smith on Blu ray"
+        }
+      ]
+    },
+    {
+      "name": "Music on CD",
+      "items": [
+        {
+          "name": "Encanto: Original Motion Picture Soundtrack",
+          "format": "CD",
+          "url": "https://www.disneymusicemporium.com/product/XVCD53/encanto-cd",
+          "price_usd": 10.0,
+          "price_status": "estimate",
+          "price_source_url": "https://www.disneymusicemporium.com/product/XVCD53/encanto-cd",
+          "price_basis_note": "Rounded planning estimate, not a quoted Disney price: the exact linked CD page shows In Stock but exposes no price. Walmart primary category listings for the standard English soundtrack CD show about $9-$10; allow $9-$15 before tax/shipping. Safely below the $20 boundary.",
+          "price": "About $10 — estimate",
+          "note": "Planning estimate of about $10; allow roughly $9–15. The linked store did not expose a price during checking."
+        },
+        {
+          "name": "Guardians of the Galaxy: Awesome Mix Vol. 1",
+          "format": "CD",
+          "url": "https://www.disneymusicemporium.com/product/XVCD23/guardians-of-the-galaxy-awesome-mix-vol-1-cd",
+          "price_usd": 10.98,
+          "price_status": "verified",
+          "price_source_url": "https://www.disneymusicemporium.com/product/XVCD23/guardians-of-the-galaxy-awesome-mix-vol-1-cd",
+          "price_basis_note": "Exact Disney Music Emporium CD XVCD23; in stock. Shipping extra.",
+          "price": "$10.98"
+        },
+        {
+          "name": "Guardians of the Galaxy Vol. 2: Awesome Mix Vol. 2",
+          "format": "CD",
+          "url": "https://www.disneymusicemporium.com/product/XVCD24/guardians-of-the-galaxy-vol-2-awesome-mix-vol-2-cd",
+          "price_usd": 10.98,
+          "price_status": "verified",
+          "price_source_url": "https://www.disneymusicemporium.com/product/XVCD24/guardians-of-the-galaxy-vol-2-awesome-mix-vol-2-cd",
+          "price_basis_note": "Exact Disney Music Emporium CD XVCD24; in stock. Shipping extra.",
+          "price": "$10.98"
+        },
+        {
+          "name": "Guardians of the Galaxy Vol. 3",
+          "format": "CD",
+          "url": "https://www.disneymusicemporium.com/product/XVCD61/guardians-of-the-galaxy-vol-3-cd",
+          "price_usd": 11.98,
+          "price_status": "verified",
+          "price_source_url": "https://www.disneymusicemporium.com/product/XVCD61/guardians-of-the-galaxy-vol-3-cd",
+          "price_basis_note": "Exact Disney Music Emporium CD XVCD61; in stock. Shipping extra.",
+          "price": "$11.98"
+        }
+      ]
+    },
+    {
+      "name": "Dungeons and Dragons and miniature painting",
+      "items": [
+        {
+          "name": "Eberron: Forge of the Artificer",
+          "format": "Alternate cover",
+          "url": "https://riftgate.com/products/dungeons-dragons-eberron-forge-of-the-artificer-alternate-cover",
+          "price_usd": 23.99,
+          "price_status": "verified",
+          "price_source_url": "https://riftgate.com/products/dungeons-dragons-eberron-forge-of-the-artificer-alternate-cover",
+          "price_basis_note": "One new alternate-cover hardcover; in stock at Riftgate. Item price before tax and any shipping.",
+          "price": "$23.99",
+          "subcategory": "Alternate cover books"
+        },
+        {
+          "name": "Arcana Unleashed: Deadfall",
+          "format": "Alternate cover",
+          "url": "https://riftgate.com/products/dungeons-dragons-arcana-unleashed-deadfall-alt-cover",
+          "price_usd": 26.99,
+          "price_status": "verified",
+          "price_source_url": "https://riftgate.com/products/dungeons-dragons-arcana-unleashed-deadfall-alt-cover",
+          "price_basis_note": "One new alternate-cover hardcover; low stock at Riftgate. Item price before tax and any shipping.",
+          "price": "$26.99",
+          "subcategory": "Alternate cover books"
+        },
+        {
+          "name": "Forgotten Realms: Heroes of Faerûn",
+          "format": "Alternate cover",
+          "url": "https://riftgate.com/products/dungeons-dragons-forgotten-realms-heroes-of-faerun-alternate-cover",
+          "note": "Prefer a local game shop. Alternate-cover ISBN 9780786969944; product code D47130000. Link shows the requested edition. The displayed online price is a reference; local-shop pricing may differ.",
+          "price_usd": 49.99,
+          "price_status": "verified",
+          "price_source_url": "https://riftgate.com/products/dungeons-dragons-forgotten-realms-heroes-of-faerun-alternate-cover",
+          "price_basis_note": "One new alternate-cover hardcover; low stock at Riftgate. Reference price only: user prefers a local game shop, whose actual price may differ and could cross the $50 boundary. Item price before tax and any shipping.",
+          "price": "$49.99",
+          "subcategory": "Alternate cover books"
+        },
+        {
+          "name": "Forgotten Realms: Adventures in Faerûn",
+          "format": "Alternate cover",
+          "url": "https://riftgate.com/products/dungeons-dragons-forgotten-realms-adventures-in-faerun-alternate-art-cover",
+          "note": "Prefer a local game shop. Alternate-cover ISBN 9780786969968; product code D47150000. Link shows the requested edition. The displayed online price is a reference; local-shop pricing may differ.",
+          "price_usd": 49.99,
+          "price_status": "verified",
+          "price_source_url": "https://riftgate.com/products/dungeons-dragons-forgotten-realms-adventures-in-faerun-alternate-art-cover",
+          "price_basis_note": "One new alternate-cover hardcover; in stock at Riftgate. Reference price only: user prefers a local game shop, whose actual price may differ and could cross the $50 boundary. Item price before tax and any shipping.",
+          "price": "$49.99",
+          "subcategory": "Alternate cover books"
+        },
+        {
+          "name": "Arcana Unleashed",
+          "format": "Alternate cover",
+          "url": "https://unpluggedgamestore.com/products/dungeons-dragons-arcana-unleashed-alternate-cover",
+          "price_usd": 49.99,
+          "price_status": "verified",
+          "price_source_url": "https://unpluggedgamestore.com/products/dungeons-dragons-arcana-unleashed-alternate-cover",
+          "price_basis_note": "One new alternate-cover hardcover; in stock at Unplugged Game Store. Item price before tax and any shipping.",
+          "price": "$49.99",
+          "subcategory": "Alternate cover books"
+        },
+        {
+          "name": "World of Warcraft",
+          "format": "Alternate cover",
+          "url": "https://riftgate.com/products/dungeons-dragons-world-of-warcraft-alt-cover",
+          "price_usd": 53.99,
+          "price_status": "verified",
+          "price_source_url": "https://riftgate.com/products/dungeons-dragons-world-of-warcraft-alt-cover",
+          "price_basis_note": "One new alternate-cover hardcover; in stock at Riftgate. Item price before tax and any shipping.",
+          "price": "$53.99",
+          "subcategory": "Alternate cover books"
+        },
+        {
+          "name": "Plastic bases for gaming miniatures",
+          "url": "https://www.amazon.com/dp/B0BG28RSMH/",
+          "price_usd": 11.5,
+          "price_status": "verified",
+          "price_source_url": "https://www.shopabunda.com/products/ebco-50pcs-mix-round-plastic-model-bases-25mm-32mm-40mm-for-gaming-miniatures-or-wargames-role-playing-board-game-figure-toy",
+          "price_basis_note": "One new NC EBCO 50-piece mixed pack of black plastic round bases, 25mm/32mm/40mm. Abunda displays the full item price of $11.50, in stock and fulfilled by Amazon. This is a verified alternate-retailer reference price, not a directly verified Amazon price or the monthly financing figure. Item price before tax and any shipping.",
+          "price": "$11.50",
+          "note": "50 mixed round bases, 25 mm / 32 mm / 40 mm. [Abunda price reference](https://www.shopabunda.com/products/ebco-50pcs-mix-round-plastic-model-bases-25mm-32mm-40mm-for-gaming-miniatures-or-wargames-role-playing-board-game-figure-toy).",
+          "subcategory": "Miniature painting supplies"
+        },
+        {
+          "name": "Nicpro miniature paint brush and drybrush set",
+          "url": "https://www.amazon.com/dp/B0CP6XV3QX/",
+          "price_usd": 17.59,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/7059857006",
+          "price_basis_note": "One Nicpro 21-piece miniature paint brush and drybrush set with storage container, new. Sold by Nicpro and fulfilled by Walmart; available to add to cart. Verified matching product at an alternate retailer because the original Amazon page was inaccessible. Current sale price is below $20; displayed regular price $21.99 would fall in the next band. Item price before tax and any shipping.",
+          "price": "$17.59",
+          "note": "21-piece brush and drybrush set with storage container. [Walmart price reference](https://www.walmart.com/ip/7059857006), sold by Nicpro.",
+          "subcategory": "Miniature painting supplies"
+        }
+      ]
+    },
+    {
+      "name": "Magic The Gathering",
+      "items": [
+        {
+          "name": "Lucky the Pizza Dog",
+          "format": "Single card",
+          "url": "https://www.cardkingdom.com/mtg/marvel-super-heroes-eternal-legal/lucky-the-pizza-dog",
+          "price": "$1.29",
+          "price_usd": 1.29,
+          "price_status": "verified",
+          "price_source_url": "https://www.cardkingdom.com/mtg/marvel-super-heroes-eternal-legal/lucky-the-pizza-dog",
+          "price_basis_note": "One Near Mint nonfoil Lucky the Pizza Dog card, Marvel Super Heroes Eternal-Legal #0726; 8 listed available at Card Kingdom. Lower-priced worn conditions were out of stock and were excluded. Item price before tax and any shipping.",
+          "note": "One Near Mint, nonfoil card."
+        },
+        {
+          "name": "Dragon Shield Matte Black card sleeves",
+          "format": "100 sleeves, standard size",
+          "url": "https://www.amazon.com/dp/B00WX57O7M/",
+          "note": "Multiple 100-packs welcome. Standard-size sleeves for MTG. [Walmart price reference](https://www.walmart.com/ip/47829810): choose the new $12.49 offer sold by Dragon Shield.",
+          "price_usd": 12.49,
+          "price_status": "verified",
+          "price_source_url": "https://www.walmart.com/ip/47829810",
+          "price_basis_note": "One 100-pack, standard-size Dragon Shield Matte Black sleeves. Use the NEW offer sold by Dragon Shield and fulfilled by Walmart at $12.49; the default $11 offer is marked Collectible and was excluded. Verified alternate-retailer reference price; original Amazon price inaccessible. Item price before tax and any shipping.",
+          "price": "$12.49"
+        },
+        {
+          "name": "Rubicon MTG Commander Keywords playmat",
+          "url": "https://www.rubicongamesupplies.com/products/mtg-commander-keywords",
+          "price_usd": 28.0,
+          "price_status": "verified",
+          "price_source_url": "https://www.rubicongamesupplies.com/products/mtg-commander-keywords",
+          "price_basis_note": "One 24 x 14 inch Commander Keywords playmat in the selected Right-Handed / Clear Stitched / Black Steel configuration; 3mm thick. Available to add to cart; ships in 1-3 business days. Other sizes or configurations may cost more; no tube or other add-ons included. Item price before tax and any shipping.",
+          "price": "$28.00",
+          "note": "Reference price for the 24 × 14-inch, right-handed, clear-stitched, Black Steel option."
+        },
+        {
+          "name": "SIXPOINTS MTG counters and dice accessory set",
+          "url": "https://www.amazon.com/dp/B0DXDR7BDY/",
+          "price_usd": 34.51,
+          "price_status": "verified",
+          "price_source_url": "https://www.ebay.com/itm/178311482605",
+          "price_basis_note": "One new SIXPOINTS 130-piece MTG counter/dice set. Exact-brand offer from eBay seller chokebody, US stock, 2 available. Verified alternate-retailer reference price, not a directly verified Amazon price. Similar $23.99 Walmart set is branded FIGURESLAB and was excluded. Item price before tax and any shipping.",
+          "price": "$34.51",
+          "note": "130-piece set. [eBay price reference](https://www.ebay.com/itm/178311482605) for the same brand and set."
+        },
+        {
+          "name": "Wretched Ranks",
+          "format": "Foundations Commander deck",
+          "url": "https://www.amazon.com/dp/B0GXCKJ5JH/",
+          "price_usd": 45.99,
+          "price_status": "verified",
+          "price_source_url": "https://www.theapollosvault.com/products/foundations-commander-deck-wretched-ranks",
+          "price_basis_note": "One English factory-sealed Foundations Commander deck, Wretched Ranks; 100 cards plus included deck accessories. Available to add to cart at Apollo's Vault. Verified alternate-retailer reference price; the original Amazon price could not be read. Item price before tax and any shipping.",
+          "price": "$45.99",
+          "note": "Price reference: [Apollo's Vault](https://www.theapollosvault.com/products/foundations-commander-deck-wretched-ranks)."
+        }
+      ]
+    },
+    {
+      "name": "Tech and AI",
+      "items": [
+        {
+          "name": "Official OpenAI bumper-sticker pack",
+          "price": "$10.00",
+          "url": "https://openai.com/supply/product/bumper-sticker-pack/",
+          "note": "Official two-sticker pack from OpenAI Supply Co.",
+          "price_usd": 10.0,
+          "price_status": "verified",
+          "price_source_url": "https://openai.com/supply/product/bumper-sticker-pack/",
+          "price_basis_note": "Official two-sticker pack, $10.00 with Add to cart displayed; checked November 26, 2026."
+        },
+        {
+          "name": "LTT Precision Pro screwdriver with bit set and case",
+          "price": "$29.98 for both components",
+          "url": "https://www.lttstore.com/products/precision-multi-bit-screwdriver",
+          "note": "Buy the linked precision driver ($14.99) together with the [Precision Bit Set + Case](https://www.lttstore.com/products/precision-bit-set-case) ($14.99). Both components make this gift complete.",
+          "price_usd": 29.98,
+          "price_status": "verified",
+          "price_source_url": "https://www.lttstore.com/products/precision-multi-bit-screwdriver",
+          "price_basis_note": "Two separately purchased components: precision driver $14.99 plus Precision Bit Set + Case $14.99, total $29.98 before shipping. Both official product pages say in stock; checked November 26, 2026."
+        },
+        {
+          "name": "Elgato Stream Deck Neo",
+          "url": "https://www.bestbuy.com/product/elgato-stream-deck-neo-white/6584189",
+          "price": "$83.99",
+          "price_usd": 83.99,
+          "price_status": "verified",
+          "price_source_url": "https://www.bestbuy.com/product/elgato-stream-deck-neo-white/6584189",
+          "price_basis_note": "New white Stream Deck Neo, model 10GBJ9901, Best Buy SKU 6584189. Displayed price $83.99; checked November 26, 2026."
+        },
+        {
+          "name": "Framework Wireless Touchpad Keyboard",
+          "format": "US English ANSI",
+          "url": "https://frame.work/products/framework-wireless-touchpad-keyboard",
+          "price": "$99.00 total — preorder",
+          "price_usd": 99.0,
+          "price_status": "verified",
+          "price_source_url": "https://frame.work/products/framework-wireless-touchpad-keyboard",
+          "price_basis_note": "Full keyboard price is $99, including the $50 preorder deposit. Current Batch 14 is scheduled for Q2 2027. Tax and shipping excluded. Checked November 26, 2026.",
+          "note": "Standalone keyboard with integrated touchpad and USB-A dongle. Current preorder batch ships Q2 2027, after Christmas. The $50 deposit is part of the $99 total. USB-C charging cable is not included."
+        }
+      ]
+    },
+    {
+      "name": "Home and practical gifts",
+      "items": [
+        {
+          "name": "W&A Home 9-inch rechargeable LED taper candles, four-pack",
+          "price": "$25.00",
+          "url": "https://www.target.com/p/-/A-94870090",
+          "note": "Cream finish; four rechargeable taper candles with charging base. Target TCIN 94870090. More of this Target candle line are welcome.",
+          "price_usd": 25.0,
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-94870090",
+          "price_basis_note": "Exact Target TCIN 94870090; cream 9-inch four-pack with charging base. $25.00 and In Stock displayed; checked November 26, 2026."
+        },
+        {
+          "name": "W&A Home rechargeable LED melted-top pillar candles, three-pack",
+          "price": "$25.00",
+          "url": "https://www.target.com/p/-/A-94870089",
+          "note": "Cream finish; three rechargeable pillar candles with charging base. Target TCIN 94870089. More of this Target candle line are welcome.",
+          "price_usd": 25.0,
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-94870089",
+          "price_basis_note": "Exact Target TCIN 94870089; cream three-pack with charging base. $25.00 and In Stock displayed; checked November 26, 2026."
+        },
+        {
+          "name": "BLACK+DECKER Dustbuster Mini Vacuum",
+          "format": "2 in 1 cordless air tool",
+          "url": "https://www.target.com/p/-/A-1011655646",
+          "price_usd": 39.99,
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-1011655646",
+          "price_basis_note": "Exact Target TCIN 1011655646, UPC 198706110854: black dustbuster mini 2-in-1 cordless air tool with 1.5-inch cleaning path. $39.99 and In Stock displayed; checked November 26, 2026.",
+          "price": "$39.99"
+        },
+        {
+          "name": "Magnetic shelf for refrigerator",
+          "url": "https://www.amazon.com/dp/B0C61KRRG4/",
+          "price_usd": 40.0,
+          "price_status": "estimate",
+          "price_source_url": "https://ofiray-home.com/collections/organizer-and-storage",
+          "price_basis_note": "Budget estimate only, not a verified offer for Amazon ASIN B0C61KRRG4. The exact Amazon page could not be accessed, and indexed listings conflict on pack count/color. Manufacturer's wood-lid shelf family starts at $24.99; its related two-pack shelf is $39.99. Use about $40 for the price-band analysis pending the exact selected variant. Original requested Amazon URL remains https://www.amazon.com/dp/B0C61KRRG4/.",
+          "price": "About $40 — estimate",
+          "note": "About $40 is a planning estimate for the requested shelf set. Check the exact Amazon variant and price; the estimate uses the manufacturer's related shelf pricing."
+        }
+      ]
+    },
+    {
+      "name": "Candy and snacks",
+      "items": [
+        {
+          "name": "Mike and Ike Sour Watermelon",
+          "format": "4.25 oz theater box",
+          "url": "https://www.target.com/p/-/A-93441696",
+          "price_usd": 1,
+          "price": "$1.00",
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-93441696",
+          "price_basis_note": "Target lists one 4.25 oz box at $1.00, in stock. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "Sour watermelon flavor."
+        },
+        {
+          "name": "Sour Patch Kids Watermelon",
+          "format": "3.5 oz box",
+          "url": "https://www.target.com/p/-/A-47802439",
+          "price_usd": 1,
+          "price": "$1.00",
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-47802439",
+          "price_basis_note": "Target lists one 3.5 oz box at $1.00, in stock. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "Watermelon slices."
+        },
+        {
+          "name": "Sour Patch Kids Coal Black Raspberry",
+          "format": "3.1 oz theater box",
+          "url": "https://www.target.com/p/-/A-83433881",
+          "price_usd": 1.29,
+          "price": "$1.29",
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-83433881",
+          "price_basis_note": "Exact Target product, 3.1 oz theater box, $1.29; checked November 26, 2026.",
+          "note": "Black raspberry flavor."
+        },
+        {
+          "name": "Almond Joy coconut and almond chocolate bar",
+          "format": "1.61 oz bar",
+          "url": "https://www.target.com/p/-/A-13347645",
+          "price_usd": 1.99,
+          "price": "$1.99",
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-13347645",
+          "price_basis_note": "Target lists one 1.61 oz bar at $1.99, in stock. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "A coconut candy option."
+        },
+        {
+          "name": "Hershey’s Ocean Spray milk chocolate dipped cranberry bites",
+          "format": "5 oz bag",
+          "url": "https://www.thefreshgrocer.com/sm/pickup/rsid/415/product/hersheys-ocean-spray-milk-chocolate-dipped-cranberry-bites-5-oz-id-00031200029669",
+          "price_usd": 2.99,
+          "price": "$2.99 — regional price reference",
+          "price_status": "verified",
+          "price_source_url": "https://www.thefreshgrocer.com/sm/pickup/rsid/415/product/hersheys-ocean-spray-milk-chocolate-dipped-cranberry-bites-5-oz-id-00031200029669",
+          "price_basis_note": "The Fresh Grocer of Wyncote lists a 5 oz bag at $2.99 with Add to Cart. Regional pickup-store reference only, not a nationwide delivered offer. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "Chocolate-covered dried cranberries. The linked price is from a regional grocery store; local price and availability may differ."
+        },
+        {
+          "name": "RESPAWN by Razer Pomegranate Watermelon gum",
+          "format": "15-piece pack",
+          "url": "https://www.target.com/p/-/A-95269058",
+          "price_usd": 2.99,
+          "price": "$2.99",
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-95269058",
+          "price_basis_note": "Target lists one 15-piece pack at $2.99, in stock. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "Pomegranate watermelon flavor."
+        },
+        {
+          "name": "Rold Gold Tiny Twists pretzels",
+          "format": "16 oz bag",
+          "url": "https://www.target.com/p/-/A-13325977",
+          "price_usd": 3.99,
+          "price": "$3.99",
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-13325977",
+          "price_basis_note": "Target lists one 16 oz bag at $3.99, in stock. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "Rold Gold is the requested pretzel brand."
+        },
+        {
+          "name": "Assorted chewing gum",
+          "format": "One pack or small multipack",
+          "url": "",
+          "price_usd": 4,
+          "price": "About $4 — estimate",
+          "price_status": "estimate",
+          "price_source_url": "",
+          "price_basis_note": "A $4 planning allowance for unspecified chewing gum. No exact brand, pack size, or retailer offer selected.",
+          "note": "Most types of gum are welcome; this is a general preference rather than a specific product."
+        },
+        {
+          "name": "G.H. Cretors cheese and caramel popcorn mix",
+          "format": "7.5 oz bag",
+          "url": "https://www.target.com/p/-/A-17078621",
+          "price_usd": 4.19,
+          "price": "$4.19",
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-17078621",
+          "price_basis_note": "Target lists one 7.5 oz bag at $4.19. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "Cheese and caramel corn together."
+        },
+        {
+          "name": "UNREAL dark chocolate coconut bars",
+          "format": "4.2 oz bag, eight bars",
+          "url": "https://www.target.com/p/-/A-86803677",
+          "price_usd": 6.39,
+          "price": "$6.39",
+          "price_status": "verified",
+          "price_source_url": "https://www.target.com/p/-/A-86803677",
+          "price_basis_note": "Target lists one 4.2 oz bag containing eight bars at $6.39, in stock. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "Another coconut candy option."
+        },
+        {
+          "name": "The Blueberry Store milk chocolate covered blueberries",
+          "format": "4 oz bag",
+          "url": "https://theblueberrystore.com/pantry/candy/milk-chocolate-covered-berries/milk-chocolate-covered-blueberries-4oz/",
+          "price_usd": 9,
+          "price": "$9.00",
+          "price_status": "verified",
+          "price_source_url": "https://theblueberrystore.com/pantry/candy/milk-chocolate-covered-berries/milk-chocolate-covered-blueberries-4oz/",
+          "price_basis_note": "The Blueberry Store lists a 4 oz bag at $9.00; shipping calculated at checkout. Product contains actual dried blueberries. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "Actual dried blueberries covered in milk chocolate; shipping is extra."
+        }
+      ]
+    },
+    {
+      "name": "Fragrance",
+      "items": [
+        {
+          "name": "Givenchy Gentleman Original Eau de Toilette",
+          "format": "100 ml / 3.3 fl oz reference bottle",
+          "url": "https://www.fragrancenet.com/cologne/givenchy/gentleman-original/edt",
+          "price": "$76.99 before any coupon",
+          "price_usd": 76.99,
+          "price_status": "verified",
+          "price_source_url": "https://www.fragrancenet.com/cologne/givenchy/gentleman-original/edt",
+          "price_basis_note": "FragranceNet regular noncoupon price for item 119121, 3.3 oz EDT spray, Add to bag. Displayed coupon price is $50.04 but is excluded from the price distribution. Givenchy official 100 ml reference is $134. Checked November 26, 2026; tax and shipping excluded.",
+          "note": "The Original / Originale version from the Richard Gilmore image. [Givenchy product details](https://www.givenchybeauty.com/us/p/gentleman-original-P000378.html); current packaging may differ. FragranceNet currently displays $50.04 with its activated coupon; shipping may be extra."
+        },
+        {
+          "name": "Hermès Terre d’Hermès Eau de Toilette",
+          "format": "100 ml / 3.3 fl oz reference bottle",
+          "url": "https://www.fragrancenet.com/cologne/hermes/terre-dhermes/edt",
+          "price": "$118.99 before any coupon",
+          "price_usd": 118.99,
+          "price_status": "verified",
+          "price_source_url": "https://www.fragrancenet.com/cologne/hermes/terre-dhermes/edt",
+          "price_basis_note": "FragranceNet regular noncoupon price for item 146102, 3.3 oz EDT spray, Add to bag. Displayed coupon price is $77.34 but is excluded from the price distribution. Hermès official 100 ml reference is $145. Checked November 26, 2026; tax and shipping excluded. EDT is a proposed match: the supplied image identifies the fragrance family but does not show concentration or volume.",
+          "note": "The Eau de Toilette appears to match the Richard Gilmore image; its concentration is not legible in the picture. [Hermès product details](https://www.hermes.com/us/en/product/terre-d-hermes-eau-de-toilette-V107188V0/). FragranceNet currently displays $77.34 with its activated coupon."
+        },
+        {
+          "name": "BLEU DE CHANEL",
+          "url": "https://www.chanel.com/us/fragrance/men/c/7x1x2x34/bleu-de-chanel/",
+          "price_usd": null,
+          "price": "Price depends on concentration and size",
+          "price_status": "unselected_variant",
+          "note": "Fragrance. Please match my preferred concentration and bottle size; confirm the version before buying."
+        }
+      ]
+    }
+  ],
+  "gift_notes": [
+    "For Heroes of Faerûn and Adventures in Faerûn, I would prefer a local game shop. The ISBNs beside those entries identify the alternate covers.",
+    "The two Doctor Who Blu-ray boxes include the Eccleston, Tennant, and Smith episodes and specials, without overlap between the two purchases. Please use the exact Blu-ray UPCs.",
+    "The LTT precision-tool gift needs both the driver and the matching bit set with case. More sleeves and more of the listed Target candles are welcome."
+  ],
+  "price_summary": {
+    "total_items": 66,
+    "priced_items": 65,
+    "unpriced_items": [
+      {
+        "name": "BLEU DE CHANEL",
+        "reason": "Fragrance. Please match my preferred concentration and bottle size; confirm the version before buying."
+      }
+    ],
+    "verified_price_count": 62,
+    "estimated_price_count": 3,
+    "bands": [
+      {
+        "label": "Under $20",
+        "minimum_usd_inclusive": 0,
+        "maximum_usd_exclusive": 20,
+        "item_count": 27,
+        "share_of_priced_items_percent": 41.5
+      },
+      {
+        "label": "$20–49.99",
+        "minimum_usd_inclusive": 20,
+        "maximum_usd_exclusive": 50,
+        "item_count": 29,
+        "share_of_priced_items_percent": 44.6
+      },
+      {
+        "label": "$50–99.99",
+        "minimum_usd_inclusive": 50,
+        "maximum_usd_exclusive": 100,
+        "item_count": 8,
+        "share_of_priced_items_percent": 12.3
+      },
+      {
+        "label": "$100–199.99",
+        "minimum_usd_inclusive": 100,
+        "maximum_usd_exclusive": 200,
+        "item_count": 1,
+        "share_of_priced_items_percent": 1.5
+      },
+      {
+        "label": "$200–499.99",
+        "minimum_usd_inclusive": 200,
+        "maximum_usd_exclusive": 500,
+        "item_count": 0,
+        "share_of_priced_items_percent": 0.0
+      },
+      {
+        "label": "$500+",
+        "minimum_usd_inclusive": 500,
+        "maximum_usd_exclusive": null,
+        "item_count": 0,
+        "share_of_priced_items_percent": 0.0
+      }
+    ],
+    "under_10_count": 13,
+    "under_20_count": 27,
+    "under_50_count": 56,
+    "median_usd": 28.0,
+    "methodology": [
+      "Uses 62 retailer reference prices and three marked estimates: Encanto CD at about $10, the magnetic refrigerator shelf set at about $40, and assorted gum at about $4. One sleeve pack, one candle pack, each box set, and the complete two-component LTT gift each count as one entry.",
+      "The Framework keyboard counts at its full $99 price, including the deposit. The two new fragrances use 100 ml bottle prices before coupons. The cranberry price is a regional grocery reference. Prices, availability, tax, and shipping may change; coupon savings are excluded from the table."
+    ],
+    "highlights": [
+      "56 of 65 priced gift ideas (86%) are below $50; 27 are below $20.",
+      "13 entries are below $10, including the candy, gum, pretzels, and popcorn. The median reference price is $28.00.",
+      "Sale prices near a band boundary and fragrance coupons can change the distribution. No gift is currently priced at $200 or more; BLEU DE CHANEL remains outside the calculation."
+    ]
+  }
+}

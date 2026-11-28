@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a172b">
+  <meta name="description" content="Here’s my Christmas list for 2026, with photos, prices and notes about the editions I’d love.">
+  <title>JJ’s Christmas List · Midnight Snow, $year</title>
+  <style>$css</style>
+</head>
+<body id="top">
+  <svg class="alpine" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a162a"/><stop offset="1" stop-color="#223f5f"/></linearGradient><linearGradient id="peak" x2="0" y2="1"><stop stop-color="#34506b"/><stop offset="1" stop-color="#142941"/></linearGradient><path id="pine" d="M0 0L-13 29H-8L-20 49H-12L-27 70H-3V83H3V70H27L12 49H20L8 29H13Z"/></defs><path fill="url(#sky)" d="M0 0H1440V480H0Z"/><g fill="#d2e5f4" opacity=".55"><circle cx="96" cy="54" r="1"/><circle cx="340" cy="38" r="1.3"/><circle cx="760" cy="64" r="1"/><circle cx="1140" cy="35" r="1"/><circle cx="1310" cy="110" r="1.5"/><circle cx="960" cy="128" r="1"/><circle cx="540" cy="112" r="1"/></g><path d="M0 345L172 157L300 290L465 104L632 295L817 152L1000 324L1167 117L1440 333V480H0Z" fill="url(#peak)"/><path d="M122 211L172 157L223 211L192 195L175 201L160 187ZM402 177L465 104L526 177L485 158L467 168L447 149ZM1109 184L1167 117L1225 182L1185 162L1167 171L1148 151Z" fill="#8babbf" opacity=".55"/><path d="M0 384L237 276L390 386L629 265L854 401L1062 290L1277 391L1440 316V480H0Z" fill="#10253c"/><g fill="#081827"><use href="#pine" transform="translate(48 330) scale(1.7)"/><use href="#pine" transform="translate(105 365) scale(1.3)"/><use href="#pine" transform="translate(220 357) scale(1.9)"/><use href="#pine" transform="translate(330 400)"/><use href="#pine" transform="translate(1230 349) scale(1.7)"/><use href="#pine" transform="translate(1320 320) scale(2.1)"/><use href="#pine" transform="translate(1410 361) scale(1.8)"/></g></svg>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <a class="skip" href="#gift-results">Skip to the gifts</a>
+  <header class="masthead">
+    <h1 tabindex="-1">JJ’s Christmas List</h1>
+    <div class="mast-side"><span aria-hidden="true">❄</span> $year</div>
+    <p class="intro">Thanks for thinking of me this Christmas! Here are a few things I’d love. I’ve included photos and notes so you can find the right edition, size or flavor.</p>
+    <button id="snow-toggle" aria-pressed="true">Snow <span id="snow-state" aria-hidden="true">on</span></button>
+  </header>
+  <main>
+    <section class="catalog-section" id="catalog" tabindex="-1" aria-label="Gift catalog">
+      <section class="browse-tools snow-ledge" id="browse-controls" aria-label="Search and filter gifts">
+        <div class="search-row">
+          <label class="search"><span>Search gifts</span><input type="search" id="search" placeholder="Name, interest, ISBN or UPC" autocomplete="off"></label>
+          <label><span>Department</span><select id="department"><option value="">All departments</option>$department_options</select></label>
+          <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">More filters <span id="filter-count"></span><span class="disclosure-mark" aria-hidden="true"></span></button>
+        </div>
+        <div id="filters" class="filter-panel" hidden>
+          <label><span>Gift list</span><select id="collection"><option value="">All gift lists</option>$collection_options</select></label>
+          <label><span>Sort by</span><select id="sort">$sorts</select></label>
+          <label><span>Format</span><select id="format"><option value="">All formats</option>$formats</select></label>
+          <label><span>Retailer</span><select id="retailer"><option value="">All retailers</option>$retailers</select></label>
+          <label><span>Tag</span><select id="tag"><option value="">All tags</option>$tags</select></label>
+          <label><span>Price status</span><select id="status"><option value="">All price statuses</option>$statuses</select></label>
+        </div>
+        <div class="browse-shortcuts">
+          <div role="group" aria-label="Gift lists and departments">$shortcuts</div>
+          <div role="group" aria-label="Budget">$budgets</div>
+        </div>
+        <div class="results-toolbar">
+          <p id="result-count" role="status">All $count gifts</p>
+          <a class="notes-link" href="#before-you-buy">Buying notes</a>
+          <button id="clear" type="button" aria-disabled="true">Clear all</button>
+        </div>
+        <p id="active-filters" hidden></p>
+      </section>
+      <a class="filter-return" href="#browse-controls" hidden>↑ Filters</a>
+      <div class="gift-grid" id="gift-results" tabindex="-1">$cards</div>
+      <div class="empty" hidden><h2 tabindex="-1">No matching gifts</h2><p>Try another search or clear the filters.</p><button id="empty-clear" type="button">Show all gifts</button></div>
+    </section>
+    <section class="notes" id="before-you-buy" tabindex="-1">
+      <h2>My buying notes</h2>
+      <div><ol>$notes</ol><p class="pricing-note">I put this list together November 26–27, 2026. Prices are in U.S. dollars before tax and shipping. Please check the store for today’s price and delivery date.</p></div>
+    </section>
+  </main>
+  <footer><span>JJ’s Christmas List · $year</span><a href="#top">Back to the top ↑</a></footer>
+  <script type="application/json" id="catalog-data">$catalog</script>
+  <script type="application/json" id="site-config">$config</script>
+  <script>$javascript</script>
+</body>
+</html>

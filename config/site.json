@@ -1,0 +1,36 @@
+{
+  "title": "JJ’s Christmas List",
+  "defaultSort": "list-order",
+  "sortOptions": ["list-order", "price-ascending", "price-descending", "name-ascending", "name-descending", "category"],
+  "facets": ["category", "subcategory", "format", "tags", "retailer", "reference_price.status"],
+  "departmentShortcuts": ["Candy and snacks"],
+  "collections": [
+    {"label": "Stocking stuffers", "shortcut": true, "where": {"stocking_stuffer": true}},
+    {"label": "Under $10", "where": {"reference_price.usd": {"lt": 10}}},
+    {"label": "Under $20", "where": {"reference_price.usd": {"lt": 20}}},
+    {"label": "More welcome", "shortcut": true, "where": {"repeat_welcome": true}},
+    {"label": "D&D alternate covers", "where": {"format": "Alternate cover", "tags": {"contains": "Local game shop preferred"}}},
+    {"label": "Preorders", "where": {"tags": {"contains": "Preorder"}}},
+    {"label": "Confirm the version", "where": {"tags": {"contains": "Version to confirm"}}}
+  ],
+  "snow": {"respectReducedMotion": true, "maxFlakes": 32, "maxFramesPerSecond": 30},
+  "posthog": {
+    "enabled": false,
+    "projectToken": null,
+    "options": {
+      "api_host": "https://us.i.posthog.com",
+      "autocapture": false,
+      "capture_pageview": false,
+      "capture_pageleave": false,
+      "disable_session_recording": true,
+      "disable_surveys": true,
+      "person_profiles": "never",
+      "persistence": "memory"
+    },
+    "events": {
+      "wishlist_viewed": [],
+      "wishlist_collection_selected": ["collection"],
+      "wishlist_retailer_opened": ["item_id", "retailer", "link_kind"]
+    }
+  }
+}
