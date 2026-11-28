@@ -3,9 +3,43 @@
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
+const {readFileSync} = require('node:fs');
 const {chromium, firefox, webkit} = require('playwright');
 
 const url = file => pathToFileURL(resolve(__dirname, '..', file)).href;
+
+async function checkSorting(page) {
+  // Exercise scored and unrated gifts even before JJ enters personal ratings.
+  const template = readFileSync(resolve(__dirname, '../downloads/JJs-Christmas-List-2026.html'), 'utf8');
+  const fixture = template.replace(/(<script type="application\/json" id="catalog-data">)(.*?)(<\/script>)/s, (_, start, json, end) => {
+    const catalog = JSON.parse(json);
+    const scores = [null, 0, 4, 2, 4];
+    catalog.items = catalog.items.slice(0, scores.length);
+    catalog.items.forEach((item, index) => { item.desirability = scores[index]; });
+    return start + JSON.stringify(catalog) + end;
+  });
+  const address = 'https://wishlist.test/';
+  await page.route(address, route => route.fulfill({contentType:'text/html', body:fixture}));
+  await page.goto(address);
+  const sort = page.getByRole('combobox', {name:'Sort by'});
+  assert.ok(await sort.isVisible());
+  assert.ok(await page.locator('#filters').isHidden());
+  const visibleIDs = () => page.locator('article:visible').evaluateAll(cards => cards.map(card => card.dataset.id));
+  const original = await visibleIDs();
+  await sort.selectOption('most-wanted');
+  assert.deepEqual(await visibleIDs(), [2,4,3,1,0].map(i => original[i]));
+  assert.equal(await page.locator('#filter-count').textContent(), '');
+  await page.goto(address);
+  assert.equal(await sort.inputValue(), 'most-wanted');
+  await sort.selectOption('price-ascending');
+  const ascending = await visibleIDs();
+  const items = await page.locator('#catalog-data').evaluate(el => JSON.parse(el.textContent).items);
+  assert.deepEqual(ascending, items.sort((a,b) => a.reference_price.usd - b.reference_price.usd).map(i => i.id));
+  await page.goto(address + '#browse=1&sort=price-descending');
+  assert.deepEqual(await visibleIDs(), items.sort((a,b) => b.reference_price.usd - a.reference_price.usd).map(i => i.id));
+  await sort.selectOption('list-order');
+  assert.deepEqual(await visibleIDs(), original);
+}
 
 async function checkKeyboard(page, file) {
   const shared = url(file) + '#browse=1&tag=Blind+boxes';
@@ -76,6 +110,7 @@ async function main() {
     const browser = await engine.launch();
     try {
       const page = await browser.newPage({viewport:{width:1366,height:900}, reducedMotion:'reduce'});
+      await checkSorting(page);
       await checkKeyboard(page, engine === webkit ? 'downloads/JJs-Christmas-List-2026.html' : 'index.html');
       for (const width of [320,390,768,1366]) {
         for (const fontSize of [16,32]) await checkLayout(page, width, fontSize);

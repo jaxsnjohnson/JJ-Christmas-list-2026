@@ -28,7 +28,6 @@
         </div>
         <div id="filters" class="filter-panel" hidden>
           <label><span>Gift list</span><select id="collection"><option value="">All gift lists</option>$collection_options</select></label>
-          <label><span>Sort by</span><select id="sort">$sorts</select></label>
           <label><span>Format</span><select id="format"><option value="">All formats</option>$formats</select></label>
           <label><span>Retailer</span><select id="retailer"><option value="">All retailers</option>$retailers</select></label>
           <label><span>Tag</span><select id="tag"><option value="">All tags</option>$tags</select></label>
@@ -39,6 +38,7 @@
           <div role="group" aria-label="Budget">$budgets</div>
         </div>
         <div class="results-toolbar">
+          <label class="sort-control"><span>Sort by</span><select id="sort">$sorts</select></label>
           <p id="result-count" role="status">All $count gifts</p>
           <a class="notes-link" href="#before-you-buy">Buying notes</a>
           <button id="clear" type="button" aria-disabled="true">Clear all</button>

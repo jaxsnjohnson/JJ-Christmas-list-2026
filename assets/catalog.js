@@ -32,7 +32,7 @@
   const state = {...defaults};
   const controlKeys = ['department', 'collection', 'format', 'retailer', 'tag', 'status', 'sort'];
   const filterLabels = {q:'Search', department:'Department', collection:'Gift list', budget:'Budget', format:'Format', retailer:'Retailer', tag:'Tag', status:'Price status', sort:'Sort'};
-  const advancedKeys = ['collection', 'format', 'retailer', 'tag', 'status', 'sort'];
+  const advancedKeys = ['collection', 'format', 'retailer', 'tag', 'status'];
   const validValues = new Map(controlKeys.map(key => [key, new Set([...$(key).options].map(option => option.value))]));
   const shortcuts = [...document.querySelectorAll('.browse-shortcuts button')];
   const budgetButtons = new Map(shortcuts.filter(button => button.name === 'budget').map(button => [button.value, button]));
@@ -70,6 +70,7 @@
     const matchesBudget = item => !state.budget || (typeof item.reference_price.usd === 'number' && item.reference_price.usd < Number(state.budget));
     const results = data.items.filter(item => matchesBudget(item) && words.every(word => searchable.get(item.id).includes(word)) && (!state.department || item.category === state.department) && (state.collection === '' || collectionMatches(item, Number(state.collection))) && (!state.format || item.format === state.format) && (!state.retailer || item.links.some(link => link.retailer === state.retailer)) && (!state.tag || item.tags.includes(state.tag)) && (!state.status || item.reference_price.status === state.status));
     results.sort((a,b) => {
+      if (state.sort === 'most-wanted') return (b.desirability ?? -1) - (a.desirability ?? -1);
       if (state.sort.startsWith('price-')) {
         const pa=a.reference_price.usd, pb=b.reference_price.usd;
         const av=typeof pa === 'number', bv=typeof pb === 'number';
@@ -101,6 +102,9 @@
     const advancedCount = advancedKeys.filter(key => activeKeys.includes(key)).length;
     $('filter-count').textContent = advancedCount ? `(${advancedCount})` : '';
     $('active-filters').textContent = activeKeys.map(key => {
+      if (key === 'sort' && state.sort === 'most-wanted' && results.length && results.every(item => item.desirability == null)) {
+        return 'These gifts are in list order until I rate them.';
+      }
       if (key === 'budget') return `Budget: ${budgetButtons.get(state.budget).textContent}`;
       const value = key === 'q' ? `“${state.q}”` : $(key).selectedOptions[0].textContent;
       return `${filterLabels[key]}: ${value}`;

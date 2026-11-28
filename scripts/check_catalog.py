@@ -25,6 +25,9 @@ def check():
         if key in ids or not item["name"] or not item["tags"]:
             raise ValueError(f"{key}: duplicate ID or missing title/tags")
         ids.add(key)
+        score = item.get("desirability")
+        if score is not None and (type(score) is not int or not 0 <= score <= 4):
+            raise ValueError(f"{key}: desirability must be an integer from 0 to 4 or null")
         if not item.get("buying_note", "").strip():
             raise ValueError(f"{key}: missing buying note")
         photo = photos.get(key, {})

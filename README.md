@@ -47,6 +47,8 @@ Check the catalog with `python3 scripts/check_catalog.py`. The check covers IDs,
 
 [Site configuration](config/site.json) defines the available sorts, facets, collection rules, snowfall limits and optional PostHog settings. A collection uses exact field equality, tag membership, or a strict numeric upper bound. Budget rules match numeric values only.
 
+The **Sort by** menu above the gifts includes price in either direction, most wanted, name, department and original list order. To rate a gift, add an integer `desirability` field to its entry in [catalog.json](data/catalog.json) and rebuild both copies. Use 4 for a top pick and 0 for the lowest priority. Omit the field or use `null` for an unrated gift. Most wanted sorts scored gifts first and preserves list order within ties.
+
 Stocking stuffers are compact items with reference prices up to and including $25, such as standard disc cases, sleeves, candy boxes and small tools. The two candle packs and the large bags of pretzels and popcorn sit outside this collection. “More welcome” follows JJ’s express preference for the sleeves and both Target candle packs. Edit the booleans on any gift to change its collections.
 
 Shoppers can search gift names, notes and identifiers, combine filters, and share filtered views via a URL fragment. Sort preferences stay on their device. Stocking stuffers and More welcome have gift-list shortcuts. Food & snacks selects the snack department and can be combined with either gift list and either budget button. D&D alternate covers are in More filters → Gift list. The filter controls show active selections, including those restored from shared links. A shortcut back to filters appears as shoppers scroll through the gifts.

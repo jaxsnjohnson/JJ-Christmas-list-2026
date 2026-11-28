@@ -1,7 +1,7 @@
 {
   "title": "JJ’s Christmas List",
   "defaultSort": "list-order",
-  "sortOptions": ["list-order", "price-ascending", "price-descending", "name-ascending", "name-descending", "category"],
+  "sortOptions": ["list-order", "price-ascending", "price-descending", "most-wanted", "name-ascending", "name-descending", "category"],
   "facets": ["category", "subcategory", "format", "tags", "retailer", "reference_price.status"],
   "departmentShortcuts": ["Candy and snacks"],
   "collections": [

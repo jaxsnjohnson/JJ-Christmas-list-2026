@@ -32,6 +32,7 @@ PRICE_LABELS = {
     "unselected_variant": "Choice pending",
 }
 SORT_LABELS = {
+    "most-wanted": "Most wanted (4 to 0)",
     "list-order": "JJ’s list order", "price-ascending": "Price, low to high",
     "price-descending": "Price, high to low", "name-ascending": "Name, A to Z",
     "name-descending": "Name, Z to A", "category": "Department",
@@ -134,6 +135,8 @@ def card(item, index, photos, standalone, prices_on, research_on):
         (item["stocking_stuffer"], "Stocking stuffer"),
         (item["repeat_welcome"], "More welcome"),
     ) if show]
+    if item.get("desirability") is not None:
+        tags.append(f"My rating {item['desirability']}/4")
     badges = "".join(f'<span>{label}</span>' for label in tags)
     edition = "Local game shop exclusive alternate cover" if local_shop else item.get("format")
     source = next((link for link in item["links"] if link.get("price_source")), None)
