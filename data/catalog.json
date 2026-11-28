@@ -3541,6 +3541,54 @@
         }
       ],
       "buying_note": "I’d like the 2014 off-Broadway cast with Barrett Wilbert Weed as Veronica. Look for the World Premiere Cast Recording on CD, barcode 705105671932. The linked Amazon offer was a used copy graded Very Good."
+    },
+    {
+      "id": "gift-083",
+      "name": "Juantonio’s Original Tortilla Chips",
+      "category": "Candy and snacks",
+      "format": "15 oz bag",
+      "tags": [
+        "Candy and snacks",
+        "Savory snacks",
+        "Gluten-free",
+        "Oregon",
+        "Hood River",
+        "Tortilla chips"
+      ],
+      "stocking_stuffer": false,
+      "repeat_welcome": false,
+      "reference_price": {
+        "usd": 2.49,
+        "status": "verified",
+        "checked_on": "2026-11-27",
+        "basis": "Fred Meyer listed the 15 oz bag at $2.49 on sale, regularly $3.49. Price and availability depend on the store.",
+        "compare_at_usd": 3.49
+      },
+      "links": [
+        {
+          "retailer": "Fred Meyer",
+          "url": "https://www.fredmeyer.com/p/juantonio-s-gluten-free-tortilla-chips/0004886722617",
+          "kind": "product",
+          "price_usd": 2.49,
+          "price_source": true,
+          "source": "retailer_research"
+        },
+        {
+          "retailer": "Albertsons",
+          "url": "https://www.albertsons.com/shop/pd/juanitas-tortilla-chips-15-oz/127102853",
+          "kind": "product",
+          "source": "retailer_research"
+        },
+        {
+          "retailer": "Juantonio’s",
+          "label": "Find a local store",
+          "url": "https://www.juantoniossnacks.com/locations",
+          "kind": "reference",
+          "source": "retailer_research",
+          "evidence": "The maker lists WinCo at 2335 NW Kings Blvd in Corvallis."
+        }
+      ],
+      "buying_note": "I’d love the original gluten-free tortilla chips from Hood River, the ones I know as Juanita’s. Look for the red 15 oz Juantonio’s bag. In Corvallis, WinCo on NW Kings is on the maker’s store list."
     }
   ]
 }

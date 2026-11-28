@@ -215,24 +215,26 @@
   let surfaces = [];
   const piles = new WeakMap();
   const flakes = [];
-  function makeFlake(initial = false) {
-    let x = Math.random() * width;
-    let y = initial ? Math.random() * height : -8;
-    // Snow also drifts into gaps below broad ledges, so lower cards can keep collecting it.
-    if (!initial && surfaces.length && Math.random() < .55) {
-      const edge = surfaces[Math.floor(Math.random() * surfaces.length)];
-      x = edge.left + Math.random() * (edge.right - edge.left);
-      y = edge.top - 15 - Math.random() * 32;
-    }
-    return {x, y, r: .8 + Math.random() * 1.4, speed: 30 + Math.random() * 32, drift: Math.random() * 12 - 6};
+  let pointer = null;
+  let sweepFrom = null;
+  function makeFlake() {
+    return {x: Math.random() * width, y: -3 - Math.random() * 80,
+      r: .8 + Math.random() * 1.4, speed: 30 + Math.random() * 32, drift: Math.random() * 12 - 6};
+  }
+  function startFlakes() {
+    flakes.length = 0;
+    for (let i=0; i<maxFlakes; i++) flakes.push(makeFlake());
+  }
+  function clearPointer() {
+    pointer = null;
+    sweepFrom = null;
   }
   function resize() {
     width = innerWidth; height = innerHeight;
     const dpr = Math.min(2, devicePixelRatio || 1);
     canvas.width = Math.round(width*dpr); canvas.height = Math.round(height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    flakes.length = 0;
-    for (let i=0;i<maxFlakes;i++) flakes.push(makeFlake(true));
+    startFlakes();
     dirty = true;
   }
   // The snowbank is clipped on the card itself. Scrolling or sorting moves it in the
@@ -252,15 +254,35 @@
       if (!pile) {
         // Keep the normalized profile across changes in width and orientation.
         const bins = Math.max(8, Math.min(96, Math.ceil(rect.width / 12)));
-        pile = Float32Array.from({length: bins}, (_, i) =>
-          .5 + 1.8 * Math.max(0, Math.cos(i * .32) + .3 * Math.sin(i * 2.1)));
+        pile = new Float32Array(bins);
         piles.set(element, pile);
-        paintBank(element, pile);
       }
       surfaces.push({element, left: rect.left + 3, right: rect.right - 3, top: rect.top, pile});
     }
     surfaces.sort((a,b) => a.top - b.top);
     dirty = false;
+  }
+  function brushBanks() {
+    const from = sweepFrom;
+    sweepFrom = pointer;
+    if (!from || !pointer || Math.abs(pointer.x - from.x) < 2) return;
+    const direction = Math.sign(pointer.x - from.x);
+    for (const {left, right, top, pile, element} of surfaces) {
+      if (Math.abs(top - pointer.y) > 10 || Math.abs(top - from.y) > 14) continue;
+      if (Math.max(from.x, pointer.x) < left || Math.min(from.x, pointer.x) > right) continue;
+      const binAt = x => Math.round((Math.max(left, Math.min(right, x)) - left) / (right - left) * (pile.length - 1));
+      const first = binAt(from.x), last = binAt(pointer.x);
+      let moved = 0;
+      for (let i = first; i !== last + direction; i += direction) {
+        const amount = pile[i] * .65;
+        pile[i] -= amount;
+        moved += amount;
+      }
+      if (!moved) continue;
+      const next = last + direction;
+      if (next >= 0 && next < pile.length) pile[next] = Math.min(7, pile[next] + moved);
+      paintBank(element, pile);
+    }
   }
   function draw() {
     ctx.clearRect(0, 0, width, height);
@@ -274,15 +296,26 @@
     if (now-previous < 1000/fps) {frame=requestAnimationFrame(step);return;}
     const delta = Math.min(.07,(now-previous)/1000 || 1/fps);previous=now;
     if (dirty) cacheSurfaces();
+    brushBanks();
     for (const flake of flakes) {
       const oldY=flake.y;
       flake.y += flake.speed*delta;flake.x += flake.drift*delta;
+      if (pointer && flake.y >= 0) {
+        const dx = flake.x - pointer.x, dy = flake.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance < 65) {
+          const push = (1 - distance / 65) * 125 * delta / (distance || 1);
+          flake.x += (distance ? dx : 1) * push;
+          flake.y += dy * push;
+        }
+      }
       let landed=false;
       for (const surface of surfaces) {
         if (flake.x < surface.left || flake.x > surface.right) continue;
         const bin = Math.round((flake.x-surface.left)/(surface.right-surface.left)*(surface.pile.length-1));
         const top = surface.top-surface.pile[bin];
-        if (oldY <= top && flake.y >= top) {
+        // Some flakes pass in front of each ledge and reach the cards below.
+        if (oldY < top && flake.y >= top && Math.random() < .65) {
           surface.pile[bin] = Math.min(7,surface.pile[bin]+1.5);
           if (bin>0) surface.pile[bin-1]=Math.min(6,surface.pile[bin-1]+.65);
           if (bin<surface.pile.length-1) surface.pile[bin+1]=Math.min(6,surface.pile[bin+1]+.65);
@@ -295,6 +328,7 @@
     draw();frame=requestAnimationFrame(step);
   }
   function sync() {
+    clearPointer();
     if (frame) cancelAnimationFrame(frame);
     frame=0;previous=0;
     document.body.dataset.snow = enabled ? 'on' : 'off';
@@ -307,7 +341,15 @@
       draw();
     } else frame=requestAnimationFrame(step);
   }
-  toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('midnight-snow',enabled ? 'on' : 'off');}catch{}sync();});
+  toggle.addEventListener('click',()=>{enabled=!enabled;if(enabled)startFlakes();try{localStorage.setItem('midnight-snow',enabled ? 'on' : 'off');}catch{}sync();});
+  document.addEventListener('pointermove', event => {
+    if (!enabled || reduced.matches || event.pointerType !== 'mouse') return;
+    const next = {x:event.clientX, y:event.clientY};
+    if (!pointer) sweepFrom = next;
+    pointer = next;
+  }, {passive:true});
+  document.addEventListener('pointerout', event => { if (!event.relatedTarget) clearPointer(); });
+  addEventListener('blur', clearPointer);
   addEventListener('resize',()=>{resize();sync();},{passive:true});
   addEventListener('scroll',()=>{dirty=true;},{passive:true});
   document.addEventListener('visibilitychange',sync);

@@ -12,11 +12,32 @@ async function check() {
     await page.addInitScript(() => {
       let seed = 23;
       Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+      const canvas = CanvasRenderingContext2D.prototype;
+      const clear = canvas.clearRect, arc = canvas.arc;
+      canvas.clearRect = function (...args) {
+        window.drawnFlakes = [];
+        return clear.apply(this, args);
+      };
+      canvas.arc = function (x, y, ...args) {
+        window.drawnFlakes.push({x, y});
+        return arc.call(this, x, y, ...args);
+      };
     });
     await page.clock.install({time: new Date('2026-11-27T12:00:00Z')});
     await page.clock.pauseAt(new Date('2026-11-27T12:00:02Z'));
     await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
     await page.clock.runFor(100);
+    const firstFrame = await page.evaluate(() => window.drawnFlakes);
+    assert.ok(firstFrame.length && firstFrame.every(f => f.y < 12), 'all snowfall begins at the top');
+    await page.clock.runFor(1300);
+    const flakes = await page.evaluate(() => window.drawnFlakes);
+    const target = flakes.findIndex(f => f.x > 40 && f.x < 1200 && f.y > 15);
+    assert.notEqual(target, -1);
+    await page.mouse.move(flakes[target].x - 20, flakes[target].y);
+    await page.clock.runFor(250);
+    const pushedX = await page.evaluate(i => window.drawnFlakes[i].x, target);
+    assert.ok(pushedX > flakes[target].x + 8, 'a hovering mouse pushes a falling flake sideways');
+    await page.mouse.move(0, 0);
     const card = page.locator('[data-id="gift-001"]');
     const bank = () => card.evaluate(el => ({
       clip: getComputedStyle(el, '::before').clipPath,
@@ -26,8 +47,23 @@ async function check() {
     }));
     const initial = await bank();
     await page.clock.runFor(32000);
+    const accumulated = await bank();
+    assert.notEqual(initial.clip, accumulated.clip, 'top-origin snow must still accumulate on lower cards');
+    // Brush a bin with accumulated snow and inspect that same bin after one frame.
+    const bankDepths = () => card.evaluate(el =>
+      [...el.style.getPropertyValue('--snow-profile').matchAll(/% ([\d.]+)px/g)].map(m => 8 - Number(m[1])));
+    const depths = await bankDepths();
+    const bin = depths.findIndex((depth, i) => depth > .6 && i > 0 && i < depths.length - 2);
+    assert.ok(bin >= 0);
+    const rect = await card.boundingBox();
+    const binWidth = (rect.width - 6) / (depths.length - 1);
+    const x = rect.x + 3 + bin * binWidth;
+    await page.mouse.move(x, rect.y - 1);
+    await page.clock.runFor(48);
+    await page.mouse.move(x + binWidth, rect.y - 1);
+    await page.clock.runFor(48);
+    assert.ok((await bankDepths())[bin] < depths[bin], 'brushing the ledge moves settled snow');
     const settled = await bank();
-    assert.notEqual(initial.clip, settled.clip, 'flakes must change the card’s own snowbank');
     assert.equal(settled.position, 'absolute');
     // No animation frame between scroll and measurement. The same profile must move with its card.
     await page.evaluate(() => scrollBy(0, 165));

@@ -40,7 +40,12 @@ main, .masthead, footer { width: min(1220px, calc(100% - 64px)); margin-inline: 
 body[data-snow="on"] .snow-ledge::before {
   content: ""; position: absolute; z-index: 1; pointer-events: none;
   inset: -8px 3px auto; height: 8px; background-color: #e6f3fa;
-  clip-path: var(--snow-profile, polygon(0 100%, 0 88%, 15% 69%, 21% 91%, 43% 77%, 63% 96%, 80% 70%, 100% 88%, 100% 100%));
+  clip-path: var(--snow-profile, inset(100% 0 0));
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-snow="on"] .snow-ledge::before {
+    clip-path: var(--snow-profile, polygon(0 100%, 0 88%, 15% 69%, 21% 91%, 43% 77%, 63% 96%, 80% 70%, 100% 88%, 100% 100%));
+  }
 }
 .browse-tools { border: 1px solid var(--line); background: var(--surface); padding: 13px 18px 7px; }
 .search-row, .filter-panel { display: grid; align-items: end; gap: 12px; }
