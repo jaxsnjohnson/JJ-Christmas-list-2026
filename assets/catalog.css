@@ -40,7 +40,7 @@ main, .masthead, footer { width: min(1220px, calc(100% - 64px)); margin-inline: 
 /* The bank belongs to its element's compositor layer. The viewport canvas holds only airborne flakes. */
 body[data-snow="on"] .snow-ledge::before {
   content: ""; position: absolute; z-index: 1; pointer-events: none;
-  inset: -8px 3px auto; height: 8px; background-color: #e6f3fa;
+  inset: auto 3px 100%; height: var(--snow-height, 8px); background-color: #e6f3fa;
   clip-path: var(--snow-profile, inset(100% 0 0));
 }
 @media (prefers-reduced-motion: reduce) {

@@ -240,8 +240,10 @@
   // The snowbank is clipped on the card itself. Scrolling or sorting moves it in the
   // same paint as its card, even while animation frames are paused or throttled.
   function paintBank(element, pile) {
+    const height = Math.max(8, Math.ceil(Math.max(...pile)));
+    element.style.setProperty('--snow-height', height + 'px');
     const points = Array.from(pile, (depth, i) =>
-      `${(100 * i / (pile.length - 1)).toFixed(2)}% ${(8 - depth).toFixed(2)}px`
+      `${(100 * i / (pile.length - 1)).toFixed(2)}% ${(height - depth).toFixed(2)}px`
     );
     element.style.setProperty('--snow-profile', `polygon(0 100%, ${points.join(',')}, 100% 100%)`);
   }
@@ -268,7 +270,8 @@
     if (!from || !pointer || Math.abs(pointer.x - from.x) < 2) return;
     const direction = Math.sign(pointer.x - from.x);
     for (const {left, right, top, pile, element} of surfaces) {
-      if (Math.abs(top - pointer.y) > 10 || Math.abs(top - from.y) > 14) continue;
+      const reach = Math.max(10, Math.max(...pile) + 3);
+      if (pointer.y < top - reach || pointer.y > top + 10 || from.y < top - reach - 4 || from.y > top + 14) continue;
       if (Math.max(from.x, pointer.x) < left || Math.min(from.x, pointer.x) > right) continue;
       const binAt = x => Math.round((Math.max(left, Math.min(right, x)) - left) / (right - left) * (pile.length - 1));
       const first = binAt(from.x), last = binAt(pointer.x);
@@ -279,8 +282,17 @@
         moved += amount;
       }
       if (!moved) continue;
-      const next = last + direction;
-      if (next >= 0 && next < pile.length) pile[next] = Math.min(7, pile[next] + moved);
+      // Pack the snow against the next drift. Once its crest is full, widen
+      // it along the ledge, including back toward the brush at a card edge.
+      const crest = Math.max(0, Math.min(pile.length - 1, last + direction));
+      for (const step of [direction, -direction]) {
+        const start = step === direction ? crest : crest + step;
+        for (let i = start; moved > 0 && i >= 0 && i < pile.length; i += step) {
+          const added = Math.min(moved, 20 - pile[i]);
+          pile[i] += added;
+          moved -= added;
+        }
+      }
       paintBank(element, pile);
     }
   }
@@ -316,9 +328,10 @@
         const top = surface.top-surface.pile[bin];
         // Some flakes pass in front of each ledge and reach the cards below.
         if (oldY < top && flake.y >= top && Math.random() < .65) {
-          surface.pile[bin] = Math.min(7,surface.pile[bin]+1.5);
-          if (bin>0) surface.pile[bin-1]=Math.min(6,surface.pile[bin-1]+.65);
-          if (bin<surface.pile.length-1) surface.pile[bin+1]=Math.min(6,surface.pile[bin+1]+.65);
+          // Fresh snowfall lightly covers the ledge without flattening a brushed crest.
+          if (surface.pile[bin] < 7) surface.pile[bin] = Math.min(7,surface.pile[bin]+1.5);
+          if (bin>0 && surface.pile[bin-1]<6) surface.pile[bin-1]=Math.min(6,surface.pile[bin-1]+.65);
+          if (bin<surface.pile.length-1 && surface.pile[bin+1]<6) surface.pile[bin+1]=Math.min(6,surface.pile[bin+1]+.65);
           paintBank(surface.element, surface.pile);
           landed=true;break;
         }

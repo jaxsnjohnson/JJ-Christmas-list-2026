@@ -50,8 +50,10 @@ async function check() {
     const accumulated = await bank();
     assert.notEqual(initial.clip, accumulated.clip, 'top-origin snow must still accumulate on lower cards');
     // Brush a bin with accumulated snow and inspect that same bin after one frame.
-    const bankDepths = () => card.evaluate(el =>
-      [...el.style.getPropertyValue('--snow-profile').matchAll(/% ([\d.]+)px/g)].map(m => 8 - Number(m[1])));
+    const bankDepths = (ledge = card) => ledge.evaluate(el => {
+      const height = parseFloat(getComputedStyle(el, '::before').height);
+      return [...el.style.getPropertyValue('--snow-profile').matchAll(/% ([\d.]+)px/g)].map(m => height - Number(m[1]));
+    });
     const depths = await bankDepths();
     const bin = depths.findIndex((depth, i) => depth > .6 && i > 0 && i < depths.length - 2);
     assert.ok(bin >= 0);
@@ -63,6 +65,28 @@ async function check() {
     await page.mouse.move(x + binWidth, rect.y - 1);
     await page.clock.runFor(48);
     assert.ok((await bankDepths())[bin] < depths[bin], 'brushing the ledge moves settled snow');
+    const toolbar = page.locator('#browse-controls');
+    const toolbarRect = await toolbar.boundingBox();
+    const toolbarLeft = toolbarRect.x + 3;
+    const toolbarRight = toolbarRect.x + toolbarRect.width - 3;
+    const toolbarY = toolbarRect.y - 1;
+    await page.mouse.move(toolbarLeft, toolbarY);
+    await page.clock.runFor(48);
+    const beforePush = await bankDepths(toolbar);
+    const totalDepth = profile => profile.reduce((sum, depth) => sum + depth, 0);
+    const crest = beforePush.findIndex((depth, i) => i > beforePush.length / 2 && depth > 0);
+    assert.ok(crest > 1, 'sweep toward an existing deposit');
+    const stepWidth = (toolbarRight - toolbarLeft) / (beforePush.length - 1);
+    await page.mouse.move(toolbarLeft + stepWidth * (crest - 1), toolbarY);
+    await page.clock.runFor(48);
+    const afterPush = await bankDepths(toolbar);
+    assert.ok(afterPush[crest] > Math.max(7, beforePush[crest]), 'brushed snow builds above the natural layer');
+    assert.ok(totalDepth(afterPush) >= totalDepth(beforePush) - .1, 'a full crest spreads excess snow');
+    await page.mouse.move(toolbarLeft - 2, toolbarY);
+    await page.clock.runFor(48);
+    const atEdge = await bankDepths(toolbar);
+    assert.ok(atEdge[0] > afterPush[0], 'reversing the brush builds a pile at the edge');
+    assert.ok(totalDepth(atEdge) >= totalDepth(afterPush) - .1, 'pushing to the edge keeps the displaced snow');
     const settled = await bank();
     assert.equal(settled.position, 'absolute');
     // No animation frame between scroll and measurement. The same profile must move with its card.
