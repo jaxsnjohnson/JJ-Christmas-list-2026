@@ -37,6 +37,26 @@ main, .masthead, footer { width: min(1220px, calc(100% - 64px)); margin-inline: 
 .skip:focus { top: 10px; }
 #snow-canvas { position: fixed; inset: 0; pointer-events: none; width: 100%; height: 100%; z-index: 5; }
 .snow-ledge { position: relative; }
+.packed-snow {
+  display: none; position: absolute; bottom: 100%; z-index: 2; pointer-events: none;
+  width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff 10%, #e6f3fa 56%, #a6c4d7);
+}
+body[data-snow="on"] .packed-snow { display: block; }
+.packed-snow[data-layers="2"]::before, .packed-snow[data-layers="3"]::before {
+  content: ""; position: absolute; bottom: 13px; left: 1px; width: 14px; height: 14px;
+  border-radius: 50%; background: inherit;
+}
+.packed-snow[data-layers="3"]::before {
+  background: radial-gradient(circle at 50% 50%, #243849 1px, transparent 1.5px),
+    linear-gradient(#ad4243 0 3px, transparent 3px), #e6f3fa;
+}
+.packed-snow[data-layers="3"]::after {
+  content: ""; position: absolute; bottom: 25px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 38%, #243849 1px, transparent 1.3px),
+    radial-gradient(circle at 67% 38%, #243849 1px, transparent 1.3px),
+    radial-gradient(ellipse at 55% 59%, #d97735 1.7px, transparent 2px), #eff8ff;
+}
 /* The bank belongs to its element's compositor layer. The viewport canvas holds only airborne flakes. */
 body[data-snow="on"] .snow-ledge::before {
   content: ""; position: absolute; z-index: 1; pointer-events: none;

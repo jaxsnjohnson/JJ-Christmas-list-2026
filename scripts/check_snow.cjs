@@ -64,7 +64,9 @@ async function check() {
     await page.clock.runFor(48);
     await page.mouse.move(x + binWidth, rect.y - 1);
     await page.clock.runFor(48);
-    assert.ok((await bankDepths())[bin] < depths[bin], 'brushing the ledge moves settled snow');
+    const brushed = await bankDepths();
+    assert.ok(brushed[bin] < depths[bin], 'brushing the ledge moves settled snow');
+    assert.ok(brushed[bin+2] > depths[bin+2], 'a small mound builds up ahead of the brush');
     const toolbar = page.locator('#browse-controls');
     const toolbarRect = await toolbar.boundingBox();
     const toolbarLeft = toolbarRect.x + 3;
@@ -72,28 +74,51 @@ async function check() {
     const toolbarY = toolbarRect.y - 1;
     await page.mouse.move(toolbarLeft, toolbarY);
     await page.clock.runFor(48);
-    const beforePush = await bankDepths(toolbar);
+    const balls = toolbar.locator('.packed-snow');
     const totalDepth = profile => profile.reduce((sum, depth) => sum + depth, 0);
-    const crest = beforePush.findIndex((depth, i) => i > beforePush.length / 2 && depth > 0);
-    assert.ok(crest > 1, 'sweep toward an existing deposit');
-    const stepWidth = (toolbarRight - toolbarLeft) / (beforePush.length - 1);
-    await page.mouse.move(toolbarLeft + stepWidth * (crest - 1), toolbarY);
-    await page.clock.runFor(48);
+    const sweep = async (start, end, y) => {
+      // Lift the brush between strokes, then sample each stroke on its own frame.
+      for (const [x, py] of [[start, y - 60], [start, y], [end, y]]) {
+        await page.mouse.move(x, py);
+        await page.clock.runFor(48);
+      }
+    };
+    const sectionWidth = (toolbarRight - toolbarLeft) / 3;
+    const beforePush = await bankDepths(toolbar);
+    for (let section = 0; section < 3; section++) {
+      const start = toolbarLeft + (section + 1) * sectionWidth - 8;
+      const end = toolbarLeft + section * sectionWidth;
+      await sweep(start, end, toolbarY);
+      assert.equal(await balls.count(), section + 1, 'a packed crest forms one snowball');
+    }
     const afterPush = await bankDepths(toolbar);
-    assert.ok(afterPush[crest] > Math.max(7, beforePush[crest]), 'brushed snow builds above the natural layer');
-    assert.ok(totalDepth(afterPush) >= totalDepth(beforePush) - .1, 'a full crest spreads excess snow');
-    await page.mouse.move(toolbarLeft - 2, toolbarY);
-    await page.clock.runFor(48);
-    const atEdge = await bankDepths(toolbar);
-    assert.ok(atEdge[0] > afterPush[0], 'reversing the brush builds a pile at the edge');
-    assert.ok(totalDepth(atEdge) >= totalDepth(afterPush) - .1, 'pushing to the edge keeps the displaced snow');
+    assert.ok(totalDepth(afterPush) + 3 * 18 >= totalDepth(beforePush) - .1,
+      'snow displaced at the edge remains in the bank or its balls');
+    const centers = await balls.evaluateAll(nodes => nodes.map(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.x + rect.width / 2;
+    }).sort((a,b) => a-b));
+    const rollY = toolbarY - 12;
+    const midway = (centers[0] + centers[1]) / 2;
+    await sweep(centers[0], midway, rollY);
+    const rolled = await balls.first().boundingBox();
+    assert.ok(rolled.x > centers[0] + 8, 'a lone snowball moves along its ledge');
+    await sweep(rolled.x + rolled.width / 2, centers[1], rollY);
+    assert.equal(await toolbar.locator('[data-layers="2"]').count(), 1, 'two touching balls stack');
+    await sweep(centers[2], centers[1], rollY);
+    const snowman = toolbar.locator('.packed-snow[data-layers="3"]');
+    assert.equal(await snowman.count(), 1, 'pushing a third ball onto the pair completes the snowman');
+    assert.equal(await snowman.getAttribute('aria-hidden'), 'true');
+    assert.equal(await snowman.evaluate(el => getComputedStyle(el, '::after').width), '12px');
     const settled = await bank();
     assert.equal(settled.position, 'absolute');
+    const snowmanBefore = await snowman.boundingBox();
     // No animation frame between scroll and measurement. The same profile must move with its card.
     await page.evaluate(() => scrollBy(0, 165));
     const scrolled = await bank();
     assert.equal(scrolled.clip, settled.clip);
     assert.equal(settled.top - scrolled.top, scrolled.scroll - settled.scroll);
+    assert.equal(snowmanBefore.y - (await snowman.boundingBox()).y, scrolled.scroll - settled.scroll);
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     await page.clock.runFor(100);
     await page.evaluate(() => scrollTo(0, 0));
@@ -102,6 +127,7 @@ async function check() {
     assert.equal((await bank()).clip, settled.clip, 'sorting must preserve snow on the same gift');
     await page.locator('#snow-toggle').evaluate(b => b.click());
     assert.equal(await card.evaluate(el=>getComputedStyle(el,'::before').content), 'none');
+    assert.ok(await snowman.isHidden());
     await page.reload();
     assert.equal(await page.locator('#snow-toggle').getAttribute('aria-pressed'), 'false');
     const reduced = await browser.newContext({reducedMotion: 'reduce'});

@@ -10,7 +10,7 @@ python3 scripts/build_site.py
 python3 scripts/build_site.py --standalone downloads/JJs-Christmas-List-2026.html
 ```
 
-The GitHub Pages entry uses relative paths and needs `index.html` and `assets/products/` in the published folder. With analytics disabled, browsing makes no third-party requests. The snow switch remembers its setting. Up to 32 flakes enter from the top of the viewport. A mouse can push falling flakes aside or brush snow along a card’s edge. Settled snow scrolls with its card. Run `node scripts/check_snow.cjs` with Playwright available to check these interactions and reduced motion.
+The GitHub Pages entry uses relative paths and needs `index.html` and `assets/products/` in the published folder. With analytics disabled, browsing makes no third-party requests. The snow switch remembers its setting. Up to 32 flakes enter from the top of the viewport. A mouse can push falling flakes aside or brush snow along a card’s edge. Brush a mound together until it forms a ball. Push two balls together to stack them, then add a third to finish the snowman. Settled snow and snowmen scroll with their card. Run `node scripts/check_snow.cjs` with Playwright available to check these interactions and reduced motion.
 
 The [current desktop preview](concepts/midnight-interactive-preview.webp) shows the browsing layout. The [mobile before-and-after comparison](concepts/ux-before-after.webp) shows the same shared D&D view in both versions.
 

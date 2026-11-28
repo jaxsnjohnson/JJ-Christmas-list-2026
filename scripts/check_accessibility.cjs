@@ -36,6 +36,7 @@ async function checkSorting(page) {
   const items = await page.locator('#catalog-data').evaluate(el => JSON.parse(el.textContent).items);
   assert.deepEqual(ascending, items.sort((a,b) => a.reference_price.usd - b.reference_price.usd).map(i => i.id));
   await page.goto(address + '#browse=1&sort=price-descending');
+  await page.waitForFunction(() => document.getElementById('sort').value === 'price-descending');
   assert.deepEqual(await visibleIDs(), items.sort((a,b) => b.reference_price.usd - a.reference_price.usd).map(i => i.id));
   await sort.selectOption('list-order');
   assert.deepEqual(await visibleIDs(), original);

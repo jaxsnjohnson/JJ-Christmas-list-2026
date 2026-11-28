@@ -214,6 +214,8 @@
   let width = 0, height = 0, frame = 0, previous = 0, dirty = true;
   let surfaces = [];
   const piles = new WeakMap();
+  const ballRadius = 8;
+  const packingDepth = 18;
   const flakes = [];
   let pointer = null;
   let sweepFrom = null;
@@ -252,27 +254,83 @@
     for (const element of document.querySelectorAll('.snow-ledge:not([hidden])')) {
       const rect = element.getBoundingClientRect();
       if (rect.width < 12 || rect.top < 0 || rect.top > height || rect.right < 0 || rect.left > width) continue;
-      let pile = piles.get(element);
-      if (!pile) {
+      let ledge = piles.get(element);
+      if (!ledge) {
         // Keep the normalized profile across changes in width and orientation.
         const bins = Math.max(8, Math.min(96, Math.ceil(rect.width / 12)));
-        pile = new Float32Array(bins);
-        piles.set(element, pile);
+        ledge = {pile: new Float32Array(bins), balls: []};
+        piles.set(element, ledge);
       }
-      surfaces.push({element, left: rect.left + 3, right: rect.right - 3, top: rect.top, pile});
+      surfaces.push({element, left: rect.left + 3, right: rect.right - 3, top: rect.top, ...ledge});
     }
     surfaces.sort((a,b) => a.top - b.top);
     dirty = false;
   }
+  function placeBall(ball, position) {
+    ball.position = Math.max(0, Math.min(1, position));
+    ball.node.style.left = `clamp(${ballRadius + 3}px, ${ball.position * 100}%, calc(100% - ${ballRadius + 3}px))`;
+  }
+  function ballX(surface, ball) {
+    return Math.max(surface.left + ballRadius, Math.min(surface.right - ballRadius,
+      surface.left + ball.position * (surface.right - surface.left)));
+  }
+  function packBall(surface, bin) {
+    const {element, balls, pile, left, right} = surface;
+    if (pile[bin] < packingDepth || balls.length >= 6) return;
+    const position = bin / (pile.length - 1);
+    const x = ballX(surface, {position});
+    if (balls.some(ball => Math.abs(ballX(surface, ball) - x) < 2 * ballRadius)) return;
+    pile[bin] -= packingDepth;
+    const node = document.createElement('span');
+    node.className = 'packed-snow';
+    node.setAttribute('aria-hidden', 'true');
+    node.dataset.layers = '1';
+    const ball = {node, layers: 1, position};
+    placeBall(ball, position);
+    balls.push(ball);
+    element.append(node);
+  }
+  function pushBall(surface, from, to) {
+    const {balls, left, right, top} = surface;
+    const direction = Math.sign(to.x - from.x);
+    // Use the entire stroke so fast sweeps cannot skip a ball or its neighbor.
+    const ordered = balls.slice().sort((a,b) => direction * (a.position - b.position));
+    const index = ordered.findIndex(ball => {
+      const x = ballX(surface, ball);
+      return (x - from.x) * direction >= -ballRadius && (x - to.x) * direction <= ballRadius
+        && Math.min(from.y, to.y) >= top - ball.layers * ballRadius * 2 - 3
+        && Math.max(from.y, to.y) <= top + 6;
+    });
+    if (index < 0) return;
+    const ball = ordered[index];
+    if (ball.layers === 3) return;
+    let x = to.x + direction * ballRadius;
+    const next = ordered[index + 1];
+    if (next && (ballX(surface, next) - x) * direction <= 2 * ballRadius) {
+      if (next.layers + ball.layers <= 3) {
+        next.layers += ball.layers;
+        next.node.dataset.layers = String(next.layers);
+        ball.node.remove();
+        balls.splice(balls.indexOf(ball), 1);
+        return;
+      }
+      x = ballX(surface, next) - direction * 2 * ballRadius;
+    }
+    placeBall(ball, (x - left) / (right - left));
+  }
   function brushBanks() {
     const from = sweepFrom;
+    if (!from || !pointer) return;
+    if (Math.abs(pointer.x - from.x) < 2 && Math.abs(pointer.y - from.y) < 2) return;
     sweepFrom = pointer;
-    if (!from || !pointer || Math.abs(pointer.x - from.x) < 2) return;
+    if (Math.abs(pointer.x - from.x) < 2) return;
     const direction = Math.sign(pointer.x - from.x);
-    for (const {left, right, top, pile, element} of surfaces) {
+    for (const surface of surfaces) {
+      const {left, right, top, pile, element} = surface;
+      if (Math.max(from.x, pointer.x) < left || Math.min(from.x, pointer.x) > right) continue;
+      if (surface.balls.length) pushBall(surface, from, pointer);
       const reach = Math.max(10, Math.max(...pile) + 3);
       if (pointer.y < top - reach || pointer.y > top + 10 || from.y < top - reach - 4 || from.y > top + 14) continue;
-      if (Math.max(from.x, pointer.x) < left || Math.min(from.x, pointer.x) > right) continue;
       const binAt = x => Math.round((Math.max(left, Math.min(right, x)) - left) / (right - left) * (pile.length - 1));
       const first = binAt(from.x), last = binAt(pointer.x);
       let moved = 0;
@@ -293,6 +351,7 @@
           moved -= added;
         }
       }
+      packBall(surface, crest);
       paintBank(element, pile);
     }
   }
