@@ -115,6 +115,7 @@ async function main() {
       for (const width of [320,390,768,1366]) {
         for (const fontSize of [16,32]) await checkLayout(page, width, fontSize);
       }
+      await checkTextSpacing(page);
       if (engine === chromium) {
         await page.emulateMedia({forcedColors:'active'});
         const quick = page.getByRole('button',{name:'Under $20',exact:true});
@@ -134,5 +135,23 @@ async function main() {
       console.log(engine.name() + ': passed');
     } finally { await browser.close(); }
   }
+}
+async function checkTextSpacing(page) {
+  await page.setViewportSize({width:320,height:800});
+  await page.goto(url('index.html'));
+  await page.locator('#filter-toggle').click();
+  await page.evaluate(() => document.querySelectorAll('article details').forEach(panel => { panel.open = true; }));
+  await page.addStyleTag({content:`
+    :root { font-size: 32px; }
+    * { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
+    p { margin-bottom: 2em !important; }
+  `});
+  const clipped = await page.evaluate(() => {
+    const elements = document.querySelectorAll('.masthead, .browse-tools label span, .gift-main, .product-photo, article');
+    return [...elements].filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
+      .map(el => el.closest('article')?.dataset.id || el.textContent);
+  });
+  assert.deepEqual(clipped, [], 'enlarged and spaced text must fit its label or gift card');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page must reflow');
 }
 main().catch(e => {console.error(e); process.exitCode = 1;});

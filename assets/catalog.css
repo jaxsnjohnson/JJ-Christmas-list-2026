@@ -27,6 +27,7 @@ main, .masthead, footer { width: min(1220px, calc(100% - 64px)); margin-inline: 
 .alpine { position: absolute; top: 0; left: 0; width: 100%; height: 224px; z-index: -1; pointer-events: none; }
 .masthead { min-height: 171px; padding: 23px max(84px, 6rem) 20px; position: relative; text-align: center; display: grid; justify-items: center; align-content: center; }
 .masthead h1 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.06; letter-spacing: -.045em; }
+.masthead, .product-photo { grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; }
 .mast-side { display: flex; align-items: center; gap: 10px; margin: 7px 0 10px; font: 1.0625rem Georgia,serif; letter-spacing: .2em; }
 .mast-side::before, .mast-side::after { content: ""; width: 36px; height: 1px; background: #85a3ba; }
 .mast-side span { font-size: 0.75rem; }
@@ -77,7 +78,7 @@ body[data-snow="on"] .snow-ledge::before {
 .product-photo { display: grid; justify-items: center; align-content: start; padding: 10px 8px; min-width: 0; background: #0b1c2f; border-right: 1px solid #2f455a; }
 .product-photo img { width: 100%; height: clamp(145px,15vw,195px); display: block; object-fit: contain; }
 .product-photo figcaption { padding: 4px 0 0; font-size: 0.75rem; text-align: center; color: var(--muted); }
-.gift-main { display: grid; align-content: start; gap: 11px; padding: 12px 14px; }
+.gift-main { display: grid; grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; align-content: start; gap: 11px; padding: 12px 14px; }
 .category-line { color: #b4d0e1; font-size: 0.75rem; line-height: 1.4; }
 .card-body h2 { font-size: clamp(1.3125rem,2.05vw,1.75rem); margin-top: 3px; line-height: 1.13; letter-spacing: -.012em; overflow-wrap: anywhere; }
 .edition { color: var(--ice); margin-top: 4px; font-size: 0.8125rem; font-weight: 650; }
@@ -132,8 +133,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .intro { font-size: 0.8125rem; max-width: 46ch; }
   #snow-toggle { top: 1px; }
   .browse-tools { padding: 9px 10px 3px; }
-  .search-row { grid-template-columns: minmax(0,1fr) auto; gap: 6px 8px; }
-  .search { grid-column: 1/-1; }
+  .search-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 8px; }
+  .search-row label { flex: 1 1 10em; }
+  .search-row .search { flex-basis: 100%; }
   .browse-tools input,.browse-tools select { font-size: 1rem; }
   #filter-toggle { font-size: 0.8125rem; }
   .browse-shortcuts { display: grid; margin: 7px 0; gap: 5px; }
